@@ -7,7 +7,7 @@
 - [x] Crear carpeta docs/ con PROJECT.md y TASKS.md
 
 ## Fase 1: Backend — Estructura base ⬜
-- [ ] Inicializar proyecto Spring Boot (Java 21)
+- [ ] Inicializar proyecto Spring Boot (Java 24)
 - [ ] Configurar MySQL y conexión JDBC
 - [ ] Configurar Flyway para migraciones
 - [ ] Crear estructura de paquetes (controller, service, repository, model, dto)
@@ -18,11 +18,11 @@
 - [ ] CRUD de habitaciones (API REST)
 - [ ] Lógica de disponibilidad y reservas
 
-## Fase 3: Backend — Módulo Restaurante  ⬜
+## Fase 3: Backend — Módulo Restaurante ⬜
 - [ ] Entidades: `Menu`, `MenuItem`, `Order`, `OrderItem`, `Table`, `MealShift`
 - [ ] CRUD y lógica de órdenes por turno (desayuno/almuerzo/cena)
 
-## Fase 4: Backend — Módulo Bar  ⬜
+## Fase 4: Backend — Módulo Bar ⬜
 - [ ] Entidades: `DrinkMenu`, `DrinkItem`, `BarOrder`, `BarOrderItem`, `HappyHour`
 - [ ] CRUD y lógica de órdenes de bebidas (barra y room service)
 
