@@ -11,9 +11,10 @@ Sistema de gestión hotelera (PMS) y relación con clientes (CRM) para un hotel 
 5. **CRM**: Gestión de huéspedes, historial, fidelización, marketing.
 
 ## Stack tecnológico
-- **Backend**: Java 24 + Spring Boot 4.x + Spring Data JPA + Flyway + MySQL 9.4
+- **Backend**: Java 21 LTS + Spring Boot 4.1.2 + Spring Data JPA + Flyway + MySQL 9.4
 - **Frontend**: React 19 + TypeScript + Vite + TanStack Query + React Router
 - **Arquitectura**: REST API (controller → service → repository)
+- **Build tool**: Maven 3.9.9
 
 ## Reglas de negocio clave
 - Dinero siempre en `BigDecimal` (Java) / `DECIMAL(12,2)` (MySQL).
@@ -24,15 +25,18 @@ Sistema de gestión hotelera (PMS) y relación con clientes (CRM) para un hotel 
 
 ## Estructura del repositorio
 hotel-pms/
-├── AGENTS.md          ← Reglas del agente IA
-├── opencode.json      ← Configuración de OpenCode
+├── AGENTS.md              ← Reglas del agente IA
+├── opencode.json          ← Configuración de OpenCode
 ├── ClassDiagram.liveclass ← Diagrama de clases
 ├── docs/
-│   ├── PROJECT.md     ← Este archivo
-│   └── TASKS.md       ← Lista de tareas
-└── (próximamente: backend/, frontend/)
+│   ├── PROJECT.md         ← Este archivo
+│   └── TASKS.md           ← Lista de tareas
+├── backend/               ← Proyecto Spring Boot (Java)
+│   ├── pom.xml            ← Dependencias Maven
+│   └── src/               ← Código fuente Java
+└── (próximamente: frontend/)  ← Proyecto React (Fase 7)
 
 ## ⚠️ Nota sobre versiones
-Este proyecto está desarrollado con Java 24 y MySQL 9.4 (versiones non-LTS).
-Al llevar a producción, se recomienda evaluar la migración a Java 21 LTS y
-MySQL 8.4 LTS para mayor estabilidad y soporte a largo plazo.
+- **Backend**: Desarrollado con Java 21 LTS (compatible con JDK 24 instalado en la máquina de desarrollo).
+- **Base de datos**: MySQL 9.4 (non-LTS). Al llevar a producción, evaluar migración a MySQL 8.4 LTS.
+- **Spring Boot**: 4.1.2 (versión estable más reciente disponible en Spring Initializr).
