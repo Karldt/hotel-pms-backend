@@ -8,7 +8,7 @@
 - [x] Actualizar versiones reales (Java 21 LTS, MySQL 9.4, Spring Boot 4.1.2)
 
 ## Fase 1: Backend — Estructura base ⬜
-- [ ] Inicializar proyecto Spring Boot (Java 21) ← GENERADO CON SPRING INITIALIZR
+- [x ] Inicializar proyecto Spring Boot (Java 21) ← GENERADO CON SPRING INITIALIZR
 - [ ] Configurar MySQL y conexión JDBC
 - [ ] Configurar Flyway para migraciones
 - [ ] Crear estructura de paquetes (controller, service, repository, model, dto)
