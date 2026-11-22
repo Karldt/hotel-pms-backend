@@ -296,3 +296,43 @@ Se investigó la normatividad colombiana aplicable a hoteles:
 2. Iniciar Fase 3 (Módulo de Huéspedes con validaciones colombianas)
 
 ---
+---
+
+## 📍 Checkpoint de retoma (2026-11-23)
+
+### Estado real del backend (basado en estructura actual)
+Existe:
+- `PmsApplication.java` (clase principal)
+- Paquetes base: `model`, `repository`, `service`, `controller`, `dto`, `exception`
+- Módulo Habitaciones (Fase 2) completo:
+  - `model/Room.java`
+  - `repository/RoomRepository.java`
+  - `service/RoomService.java`
+  - `dto/RoomRequestDTO.java`, `dto/RoomResponseDTO.java`
+  - `controller/RoomController.java`
+  - Migración `db/migration/V1__create_room.sql`
+  - Test `service/RoomServiceTest.java`
+- Módulo Huéspedes (Fase 3) iniciado:
+  - Migración `db/migration/V2__create_guest.sql`
+  - Entidad `model/Guest.java` (con enums internos y lógica de menor de edad)
+
+NO existe aún:
+- `repository/GuestRepository.java`
+- `service/GuestService.java`
+- `dto/GuestRequestDTO.java`, `dto/GuestResponseDTO.java`
+- `controller/GuestController.java`
+- Tests de huéspedes
+
+### Punto exacto donde quedamos
+- Fase 2 (Habitaciones) cerrada en Git.
+- Fase 3 (Huéspedes) en progreso: migración V2 y entidad `Guest` creadas.
+- Pre-condición cumplida: `Guest.java` existe, por lo que es seguro crear la capa Repository.
+
+### Próxima acción concreta (un solo micro-paso)
+Crear únicamente el archivo `backend/src/main/java/com/hotel/pms/repository/GuestRepository.java`
+(interfaz que extienda `JpaRepository<Guest, Long>`, anotada con `@Repository`), sin modificar ningún otro archivo.
+
+### Impacto de este checkpoint
+- Archivos creados/modificados: solo `docs/BITACORA.md`.
+- Riesgo: NULO (solo documentación, no se toca código).
+---
