@@ -162,4 +162,137 @@ Toda intervención debe ser **QUIRÚRGICA Y MÍNIMA**. Lo que funciona NO se toc
 
 ---
 
-*Documento generado por la IA maestra experta para Carlos Javier. Actualizar al final de cada sesión de trabajo.*
+*Documento generado por la IA maestra experta para Carlos Javier. Actualizar al final de cada sesión de trabajo.*---
+
+## 📅 Sesión: 23/11/2026 - Fase 1 Completada + Fase 2 Iniciada + Investigación Normativa
+
+### Duración
+Aproximadamente 3 horas (mañana del 23/11/2026)
+
+### Participantes
+- Carlos Javier (desarrollador)
+- Qwen (asistente IA - arquitecta)
+- OpenCode (agente de codificación)
+
+### Objetivos de la Sesión
+1. Completar la Fase 1 (estructura base del backend)
+2. Iniciar la Fase 2 (módulo de habitaciones)
+3. Investigar normatividad colombiana para el PMS
+4. Actualizar documentos de control con los descubrimientos
+
+### Logros Alcanzados
+
+#### ✅ Fase 1 - Completada
+- Base de datos `hotel_pms_boutique` creada en MySQL 9.4
+- Usuario `pms_user` creado con permisos específicos
+- Configuración JDBC en `application-local.yml` (con credenciales protegidas por .gitignore)
+- Flyway configurado con `baseline-on-migrate: true`
+- 6 paquetes creados: model, repository, service, controller, dto, exception
+- Prueba de conexión exitosa: `mvnw clean test` → BUILD SUCCESS
+- Commit atómico: `feat(backend): completar Fase 1 - estructura base, BD, configuración y paquetes` (hash: 95724a4)
+
+#### ✅ Fase 2 - Iniciada
+- Migración `V1__create_room.sql` creada (tabla `rooms` con ENUM de estados: DISPONIBLE, OCUPADA, LIMPIEZA, MANTENIMIENTO)
+- Entidad `Room.java` creada (con BigDecimal para precio, constructores, getters/setters)
+- Repository `RoomRepository.java` creado (interfaz JpaRepository)
+- Pendiente: RoomService, RoomDTO, RoomController, tests
+
+#### 🔍 Investigación Normativa (Hallazgos Críticos)
+Se investigó la normatividad colombiana aplicable a hoteles:
+
+1. **DIAN - Facturación Electrónica**:
+   - Formato UBL 2.1 (XML)
+   - Campos obligatorios: CUF, CUFE, resolución DIAN
+   - Impuestos: IVA (19%), ICA, Impuesto de Turismo (4%)
+   - Se agregó Sección 11 a BUSINESS_RULES.md
+
+2. **TRA - Tarjeta de Registro de Alojamiento (Ley 2068/2020)**:
+   - Registro obligatorio de TODOS los huéspedes
+   - Se agregó a BUSINESS_RULES.md
+
+3. **ESCNNA - Protección a Menores (Ley 679/2001, Ley 1336/2009)**:
+   - Validación de documentos de autorización para menores
+   - Bloqueo de check-in si faltan documentos
+   - Se agregó a BUSINESS_RULES.md
+
+4. **Medios de Pago**:
+   - Nacionales: Efectivo, tarjetas, PSE, Nequi, Daviplata
+   - Internacionales: Tarjetas extranjeras, divisas (USD/EUR)
+   - Se agregó a BUSINESS_RULES.md
+
+5. **Log de Auditoría**:
+   - Registro de todas las acciones importantes
+   - Solo lectura, retención 5 años
+   - Se agregó a BUSINESS_RULES.md
+
+6. **Módulo de Caja y Tesorería**:
+   - Anticipos, pagos parciales, arqueo diario
+   - Métricas gerenciales: ADR, RevPAR, GOPPAR, Ocupación%
+   - Balances por rango de fechas
+   - Se agregó Sección 16 a BUSINESS_RULES.md
+
+### Decisiones Técnicas Tomadas
+
+1. **Nombre de la BD**: `hotel_pms_boutique` (para diferenciar de proyectos anteriores)
+2. **Usuario BD**: `pms_user` con contraseña `pms_2026`
+3. **Estados de habitación**: ENUM en MySQL con 4 valores en español y mayúsculas
+4. **Precio por noche**: BigDecimal en Java, DECIMAL(12,2) en BD
+5. **Email del huésped**: OBLIGATORIO (para factura electrónica)
+6. **Simulación DIAN**: El sistema se comportará como si fuera real, pero no enviará facturas realmente
+
+### Documentos Actualizados
+
+1. ✅ `docs/BUSINESS_RULES.md`:
+   - Sección 11: Facturación Electrónica DIAN
+   - Sección 12: Medios de Pago
+   - Sección 13: Normativa Legal y de Seguridad
+   - Sección 14: Correo Electrónico del Huésped
+   - Sección 15: Log de Auditoría
+   - Sección 16: Módulo de Caja y Tesorería
+
+2. ✅ `docs/TASKS.md`:
+   - Reemplazado completamente con roadmap actualizado (Fases 0-14)
+   - Incluye Fase 6-B (Caja y Tesorería)
+   - Incluye requisitos legales colombianos
+
+3. ✅ `docs/PROJECT.md`: Actualizado con descripción completa del sistema
+4. ✅ `AGENTS.md`: Actualizado con reglas colombianas y comportamiento de OpenCode
+5. ✅ `docs/BITACORA.md`: Este registro
+
+### Problemas Encontrados y Soluciones
+
+1. **Advertencias de VS Code** (3 problemas reportados):
+   - Falta de salto de línea final en archivos YAML
+   - Mezcla de LF y CRLF
+   - **Solución**: Se ignoraron (son cosméticas, no afectan funcionalidad)
+
+2. **Permisos de OpenCode**:
+   - OpenCode pedía permiso para cada comando
+   - **Solución**: Se otorgó "Always allow" para comandos de lectura (find, echo, git log)
+
+### Estado Final de la Sesión
+
+- **Fase 1**: ✅ 100% completada
+- **Fase 2**: 🔄 50% completada (3 de 8 tareas)
+- **Documentos**: ✅ 5 de 5 actualizados (BUSINESS_RULES.md, TASKS.md, PROJECT.md, BITACORA.md, AGENTS.md)
+- **Próximo paso**: Completar Fase 2 (RoomService, RoomDTO, RoomController, tests)
+
+### Lecciones Aprendidas
+
+1. **Investigar antes de codificar**: La investigación normativa nos ahorrará mucho retrabajo.
+2. **Documentar reglas de negocio**: BUSINESS_RULES.md es la "biblia" del proyecto.
+3. **Regla de Oro funciona**: No rompimos nada en toda la sesión.
+4. **OpenCode es eficiente**: Con prompts bien diseñados, trabaja rápido y sin errores.
+5. **Pensar como gerente, no solo como programador**: Carlos identificó requisitos críticos (caja, auditoría, menores) que muchos desarrolladores ignoran.
+
+### Pendientes para Próxima Sesión
+
+1. Completar Fase 2:
+   - Crear `RoomService.java`
+   - Crear `RoomDTO.java`
+   - Crear `RoomController.java`
+   - Crear tests unitarios
+   - Commit de cierre de Fase 2
+2. Iniciar Fase 3 (Módulo de Huéspedes con validaciones colombianas)
+
+---
