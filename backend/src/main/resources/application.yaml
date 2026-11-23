@@ -3,6 +3,8 @@ spring:
     name: pms
   profiles:
     active: local
+  flyway:
+    out-of-order: true
 
 server:
   port: 9090

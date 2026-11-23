@@ -1,4 +1,4 @@
--- Migración V6c: asegurar capacidad de la columna payment_method para nuevos métodos (BRE-B, PIX)
+-- Migración V6_2: asegurar capacidad de la columna payment_method para nuevos métodos (BRE-B, PIX)
 -- Módulo: Pagos (PMS)
 
 ALTER TABLE payments
