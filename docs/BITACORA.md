@@ -372,3 +372,10 @@ Se completó el módulo de Caja y Tesorería (Fase 6-B) de forma exitosa: se implem
 ## ?? Checkpoint Fase 7 Completada
 
 Se completó el módulo de Facturación DIAN (Fase 7) de forma exitosa: se implementó la generación de facturas (simulando CUF/CUFE), el cálculo de impuestos (IVA, ICA, turismo), la generación de PDFs y la integración con el Check-Out automático (cambio de habitación a LIMPIEZA).
+
+
+---
+
+## ?? Checkpoint Fase 8 Completada
+
+Se implementó la entidad de auditoría y el módulo de reportes en PDF por rango de fechas, con validación estricta de rol (solo ADMIN).

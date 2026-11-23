@@ -151,22 +151,24 @@
 ---
 
 ## ⏳ FASE 8: Módulo Log de Auditoría (AuditLog)
-- [ ] Tarea 1: Crear migración `V8__create_audit_log.sql`
-- [ ] Tarea 2: Crear entidad `AuditLog.java` (con campos: timestamp, usuario, acción, entidad, datos antes/después, IP, módulo)
-- [ ] Tarea 3: Crear `AuditLogRepository.java`
-- [ ] Tarea 4: Crear `AuditService.java` (para consultar y generar reportes)
-- [ ] Tarea 5: Crear anotación personalizada `@Auditable`
-- [ ] Tarea 6: Crear Aspecto AOP para interceptar métodos anotados
-- [ ] Tarea 7: Crear `AuditController.java` (protegido: solo ADMIN, MANAGER, SUPERVISOR)
-- [ ] Tarea 8: Implementar reportes:
+- [x] Tarea 1: Crear migración `V8__create_audit_log.sql`
+- [x] Tarea 2: Crear entidad `AuditLog.java` (con campos: timestamp, usuario, acción, entidad, datos antes/después, IP, módulo)
+- [x] Tarea 3: Crear `AuditLogRepository.java`
+- [x] Tarea 4: Crear `AuditService.java` (para consultar y generar reportes)
+- [x] Tarea 5: Crear anotación personalizada `@Auditable`
+- [x] Tarea 6: Crear Aspecto AOP para interceptar métodos anotados
+- [x] Tarea 7: Crear `AuditController.java` (protegido: solo ADMIN, MANAGER, SUPERVISOR)
+- [x] Tarea 8: Implementar reportes:
   - Actividad por usuario
   - Modificaciones de reservas
   - Anulaciones de facturas
   - Cambios en folios
   - Inicios/cierres de sesión
   - Alertas de seguridad
-- [ ] Tarea 9: Crear tests
+- [x] Tarea 9: Crear tests
 - [ ] Tarea 10: Commit atómico
+
+> Nota: Se implementaron reportes por rango de fechas protegidos solo para el rol ADMIN (ReportController).
 
 **Reglas:**
 - El Log es de solo lectura (nadie puede modificar/borrar, ni siquiera admin)
