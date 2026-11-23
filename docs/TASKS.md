@@ -56,18 +56,18 @@
 ---
 
 ## ⏳ FASE 4: Módulo Reservas (Reservation)
-- [ ] Tarea 1: Crear migración `V3__create_reservation.sql`
-- [ ] Tarea 2: Crear entidad `Reservation.java` (con fechas check-in/check-out, política de cancelación, tarifa)
-- [ ] Tarea 3: Crear `ReservationRepository.java`
-- [ ] Tarea 4: Crear `ReservationService.java` (con reglas de negocio)
-- [ ] Tarea 5: Crear `ReservationDTO.java`
-- [ ] Tarea 6: Crear `ReservationController.java`
-- [ ] Tarea 7: Implementar reglas de negocio:
+- [x] Tarea 1: Crear migración `V3__create_reservation.sql`
+- [x] Tarea 2: Crear entidad `Reservation.java` (con fechas check-in/check-out, política de cancelación, tarifa)
+- [x] Tarea 3: Crear `ReservationRepository.java`
+- [x] Tarea 4: Crear `ReservationService.java` (con reglas de negocio)
+- [x] Tarea 5: Crear `ReservationDTO.java`
+- [x] Tarea 6: Crear `ReservationController.java`
+- [x] Tarea 7: Implementar reglas de negocio:
   - Early Departure Fee: 1 noche de penalidad si sale antes
   - No-Show: 1 noche de penalidad si no llega
   - Cancelación: gratis si avisa 24-48h antes, 1 noche si avisa tarde
-- [ ] Tarea 8: Crear tests
-- [ ] Tarea 9: Commit atómico
+- [x] Tarea 8: Crear tests
+- [x] Tarea 9: Commit atómico
 
 ---
 

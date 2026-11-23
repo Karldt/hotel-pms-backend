@@ -337,3 +337,10 @@ Crear únicamente el archivo `backend/src/main/java/com/hotel/pms/repository/Gue
 ## 📍 Checkpoint Fase 3 Completada
 
 Se completó el módulo de Huéspedes (Fase 3) de forma exitosa: se crearon el repositorio (`GuestRepository`), el servicio (`GuestService` con validación ESCNNA para menores), los DTOs (`GuestRequestDTO`, `GuestResponseDTO`), el controlador (`GuestController`) y los 3 tests de validación ESCNNA (adulto, menor con autorización y menor sin autorización), todos en verde. No se modificó código de otros módulos.
+
+
+---
+
+## ?? Checkpoint Fase 4 Completada
+
+Se complet� el m�dulo de Reservas (Fase 4) de forma exitosa: se implementaron las validaciones de fechas (check-in no en el pasado, check-out posterior al check-in), el control de traslapes (overbooking) mediante consulta en el repositorio, y la l�gica exacta de transici�n de estados: crear una reserva no bloquea la habitaci�n, el Check-In la pone en OCUPADA y el Check-Out la pasa a LIMPIEZA. Se a�adieron los endpoints de check-in y check-out en el controlador y los tests unitarios correspondientes.
