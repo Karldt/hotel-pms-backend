@@ -1,7 +1,7 @@
 # 📋 Plan de Trabajo - Hotel PMS + CRM (Colombia)
 
 > Última actualización: 23/11/2026
-> Estado: Fase 2 en progreso
+> Estado: Fases 0-9 en progreso (seguridad JWT implementada); Fases 10-14 pendientes
 > Documento maestro: docs/BUSINESS_RULES.md (leer antes de codificar)
 
 ---
@@ -28,11 +28,11 @@
 - [x] Tarea 1: Crear migración `V1__create_room.sql` (tabla `rooms` con ENUM: DISPONIBLE, OCUPADA, LIMPIEZA, MANTENIMIENTO)
 - [x] Tarea 2: Crear entidad `Room.java` (con BigDecimal para precio)
 - [x] Tarea 3: Crear `RoomRepository.java` (interfaz JpaRepository)
-- [ ] Tarea 4: Crear `RoomService.java` (lógica de negocio básica)
-- [ ] Tarea 5: Crear `RoomDTO.java` (objeto de transferencia)
-- [ ] Tarea 6: Crear `RoomController.java` (endpoints REST: GET, POST, PUT, DELETE)
-- [ ] Tarea 7: Crear tests unitarios e integración para Room
-- [ ] Tarea 8: Commit atómico de cierre de Fase 2
+- [x] Tarea 4: Crear `RoomService.java` (lógica de negocio básica)
+- [x] Tarea 5: Crear `RoomDTO.java` (objeto de transferencia)
+- [x] Tarea 6: Crear `RoomController.java` (endpoints REST: GET, POST, PUT, DELETE)
+- [x] Tarea 7: Crear tests unitarios e integración para Room
+- [x] Tarea 8: Commit atómico de cierre de Fase 2
 
 ---
 
@@ -46,7 +46,7 @@
 - [x] Tarea 7: Implementar validación de documentos de acompañantes menores (Ley 679/2001, Ley 1336/2009 ESCNNA)
 - [x] Tarea 8: Implementar registro para Tarjeta de Registro de Alojamiento (TRA - Ley 2068/2020)
 - [x] Tarea 9: Crear tests
-- [ ] Tarea 10: Commit atómico
+- [x] Tarea 10: Commit atómico
 
 **Requisitos legales obligatorios:**
 - Campos: nombre completo, tipo documento (CEDULA_CIUDADANIA, CEDULA_EXTRANJERIA, PASAPORTE, PEP, PPT, REGISTRO_CIVIL, TARJETA_IDENTIDAD), número documento, nacionalidad, email (OBLIGATORIO para factura DIAN), teléfono, fecha nacimiento
@@ -166,7 +166,7 @@
   - Inicios/cierres de sesión
   - Alertas de seguridad
 - [x] Tarea 9: Crear tests
-- [ ] Tarea 10: Commit atómico
+- [x] Tarea 10: Commit atómico
 
 > Nota: Se implementaron reportes por rango de fechas protegidos solo para el rol ADMIN (ReportController).
 
@@ -178,15 +178,15 @@
 ---
 
 ## ⏳ FASE 9: Módulo Usuarios del Sistema (User)
-- [ ] Tarea 1: Crear migración `V9__create_user.sql`
-- [ ] Tarea 2: Crear entidad `User.java` (con roles: ADMIN, MANAGER, SUPERVISOR, RECEPCIONISTA, HOUSEKEEPING, MESERO, CAJERO)
-- [ ] Tarea 3: Crear `UserRepository.java`
-- [ ] Tarea 4: Crear `UserService.java` (con Spring Security)
-- [ ] Tarea 5: Implementar autenticación (login/logout)
-- [ ] Tarea 6: Implementar autorización (roles y permisos)
-- [ ] Tarea 7: Crear DTO y Controller
-- [ ] Tarea 8: Crear tests
-- [ ] Tarea 9: Commit atómico
+- [x] Tarea 1: Crear migración `V12__create_user.sql`
+- [x] Tarea 2: Crear entidad `User.java` (con roles: ADMIN, MANAGER, SUPERVISOR, RECEPCIONISTA, HOUSEKEEPING, MESERO, CAJERO)
+- [x] Tarea 3: Crear `UserRepository.java`
+- [x] Tarea 4: Crear `UserService.java` (con Spring Security)
+- [x] Tarea 5: Implementar autenticación (login/logout)
+- [x] Tarea 6: Implementar autorización (roles y permisos)
+- [x] Tarea 7: Crear DTO y Controller
+- [x] Tarea 8: Crear tests
+- [x] Tarea 9: Commit atómico
 
 ---
 
