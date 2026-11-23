@@ -29,6 +29,9 @@ public class Folio {
     @Column(name = "total_amount", nullable = false, precision = 12, scale = 2)
     private BigDecimal totalAmount;
 
+    @Column(name = "total_paid", nullable = false, precision = 12, scale = 2)
+    private BigDecimal totalPaid;
+
     @Column(nullable = false, length = 20)
     private String status;
 
@@ -47,6 +50,9 @@ public class Folio {
         this.updatedAt = LocalDateTime.now();
         if (this.totalAmount == null) {
             this.totalAmount = BigDecimal.ZERO;
+        }
+        if (this.totalPaid == null) {
+            this.totalPaid = BigDecimal.ZERO;
         }
         if (this.status == null) {
             this.status = "ABIERTO";
@@ -80,6 +86,14 @@ public class Folio {
 
     public void setTotalAmount(BigDecimal totalAmount) {
         this.totalAmount = totalAmount;
+    }
+
+    public BigDecimal getTotalPaid() {
+        return totalPaid;
+    }
+
+    public void setTotalPaid(BigDecimal totalPaid) {
+        this.totalPaid = totalPaid;
     }
 
     public String getStatus() {

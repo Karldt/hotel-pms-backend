@@ -90,17 +90,17 @@
 ---
 
 ## ⏳ FASE 6: Módulo Pagos (Payment)
-- [ ] Tarea 1: Crear migración `V6__create_payment.sql`
-- [ ] Tarea 2: Crear entidad `Payment.java` (con medios de pago colombianos e internacionales)
-- [ ] Tarea 3: Crear `PaymentRepository.java`
-- [ ] Tarea 4: Crear `PaymentService.java` (con validación de montos y conciliación)
-- [ ] Tarea 5: Crear DTO y Controller
-- [ ] Tarea 6: Implementar medios de pago:
+- [x] Tarea 1: Crear migración `V6__create_payment.sql`
+- [x] Tarea 2: Crear entidad `Payment.java` (con medios de pago colombianos e internacionales)
+- [x] Tarea 3: Crear `PaymentRepository.java`
+- [x] Tarea 4: Crear `PaymentService.java` (con validación de montos y conciliación)
+- [x] Tarea 5: Crear DTO y Controller
+- [x] Tarea 6: Implementar medios de pago:
   - Nacionales: Efectivo (COP), Tarjetas (Visa/MC/Amex), PSE, Nequi, Daviplata
   - Internacionales: Tarjetas extranjeras (registro de moneda origen), Divisas (USD/EUR)
   - Pago mixto (múltiples métodos en un folio)
-- [ ] Tarea 7: Crear tests
-- [ ] Tarea 8: Commit atómico
+- [x] Tarea 7: Crear tests
+- [x] Tarea 8: Commit atómico
 
 ---
 

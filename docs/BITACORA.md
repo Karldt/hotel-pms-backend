@@ -351,3 +351,10 @@ Se completó el módulo de Reservas (Fase 4) de forma exitosa: se implementaron la
 ## ?? Checkpoint Fase 5 Completada
 
 Se completó el módulo de Folios y Cargos (Fase 5) de forma exitosa: se implementaron las entidades de Folio y Cargo, la lógica de actualización automática de saldos al postear cargos, y la regla crítica de bloqueo de cargos después del Check-Out (validada con tests unitarios). Se añadieron los controladores de folios y cargos y los DTOs correspondientes.
+
+
+---
+
+## ?? Checkpoint Fase 6 Completada
+
+Se completó el módulo de Pagos (Fase 6) de forma exitosa: se implementaron los pagos parciales, la validación matemática contra saldos pendientes, y la integración de métodos de pago globales (incluyendo Bre-B y Pix) mediante Enums. Se añadieron los controladores y DTOs correspondientes y se validó el comportamiento con tests unitarios.
