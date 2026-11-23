@@ -72,20 +72,20 @@
 ---
 
 ## ⏳ FASE 5: Módulo Folio y Cargos (Folio + Charge)
-- [ ] Tarea 1: Crear migración `V4__create_folio.sql` (tabla `folios`)
-- [ ] Tarea 2: Crear migración `V5__create_charge.sql` (tabla `charges`)
-- [ ] Tarea 3: Crear entidad `Folio.java` (cuenta corriente del huésped)
-- [ ] Tarea 4: Crear entidad `Charge.java` (cada ítem: habitación, restaurante, bar, auditorio, etc.)
-- [ ] Tarea 5: Crear `FolioRepository.java` y `ChargeRepository.java`
-- [ ] Tarea 6: Crear `FolioService.java` (con reglas de posteo de cargos)
-- [ ] Tarea 7: Crear `ChargeService.java` (con validación de huésped check-in activo)
-- [ ] Tarea 8: Crear DTOs y Controllers
-- [ ] Tarea 9: Implementar reglas:
+- [x] Tarea 1: Crear migración `V4__create_folio.sql` (tabla `folios`)
+- [x] Tarea 2: Crear migración `V5__create_charge.sql` (tabla `charges`)
+- [x] Tarea 3: Crear entidad `Folio.java` (cuenta corriente del huésped)
+- [x] Tarea 4: Crear entidad `Charge.java` (cada ítem: habitación, restaurante, bar, auditorio, etc.)
+- [x] Tarea 5: Crear `FolioRepository.java` y `ChargeRepository.java`
+- [x] Tarea 6: Crear `FolioService.java` (con reglas de posteo de cargos)
+- [x] Tarea 7: Crear `ChargeService.java` (con validación de huésped check-in activo)
+- [x] Tarea 8: Crear DTOs y Controllers
+- [x] Tarea 9: Implementar reglas:
   - No se puede postear cargo a huésped ya check-out
   - Cada cargo debe tener: habitación, huésped, monto, impuesto, outlet, empleado, fecha/hora
   - Split bills (dividir cuenta entre varios huéspedes)
-- [ ] Tarea 10: Crear tests
-- [ ] Tarea 11: Commit atómico
+- [x] Tarea 10: Crear tests
+- [x] Tarea 11: Commit atómico
 
 ---
 

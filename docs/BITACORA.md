@@ -344,3 +344,10 @@ Se completÃ³ el mÃ³dulo de HuÃ©spedes (Fase 3) de forma exitosa: se crearon el r
 ## ?? Checkpoint Fase 4 Completada
 
 Se completó el módulo de Reservas (Fase 4) de forma exitosa: se implementaron las validaciones de fechas (check-in no en el pasado, check-out posterior al check-in), el control de traslapes (overbooking) mediante consulta en el repositorio, y la lógica exacta de transición de estados: crear una reserva no bloquea la habitación, el Check-In la pone en OCUPADA y el Check-Out la pasa a LIMPIEZA. Se añadieron los endpoints de check-in y check-out en el controlador y los tests unitarios correspondientes.
+
+
+---
+
+## ?? Checkpoint Fase 5 Completada
+
+Se completó el módulo de Folios y Cargos (Fase 5) de forma exitosa: se implementaron las entidades de Folio y Cargo, la lógica de actualización automática de saldos al postear cargos, y la regla crítica de bloqueo de cargos después del Check-Out (validada con tests unitarios). Se añadieron los controladores de folios y cargos y los DTOs correspondientes.
