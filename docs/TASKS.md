@@ -37,15 +37,15 @@
 ---
 
 ## ⏳ FASE 3: Módulo Huéspedes (Guest) - CRÍTICO POR NORMATIVA COLOMBIANA
-- [ ] Tarea 1: Crear migración `V2__create_guest.sql` (tabla `guests`)
-- [ ] Tarea 2: Crear entidad `Guest.java`
-- [ ] Tarea 3: Crear `GuestRepository.java`
-- [ ] Tarea 4: Crear `GuestService.java` (con validaciones de documentos)
-- [ ] Tarea 5: Crear `GuestDTO.java`
-- [ ] Tarea 6: Crear `GuestController.java`
-- [ ] Tarea 7: Implementar validación de documentos de acompañantes menores (Ley 679/2001, Ley 1336/2009 ESCNNA)
-- [ ] Tarea 8: Implementar registro para Tarjeta de Registro de Alojamiento (TRA - Ley 2068/2020)
-- [ ] Tarea 9: Crear tests
+- [x] Tarea 1: Crear migración `V2__create_guest.sql` (tabla `guests`)
+- [x] Tarea 2: Crear entidad `Guest.java`
+- [x] Tarea 3: Crear `GuestRepository.java`
+- [x] Tarea 4: Crear `GuestService.java` (con validaciones de documentos)
+- [x] Tarea 5: Crear `GuestDTO.java`
+- [x] Tarea 6: Crear `GuestController.java`
+- [x] Tarea 7: Implementar validación de documentos de acompañantes menores (Ley 679/2001, Ley 1336/2009 ESCNNA)
+- [x] Tarea 8: Implementar registro para Tarjeta de Registro de Alojamiento (TRA - Ley 2068/2020)
+- [x] Tarea 9: Crear tests
 - [ ] Tarea 10: Commit atómico
 
 **Requisitos legales obligatorios:**

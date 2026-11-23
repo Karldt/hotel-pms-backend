@@ -332,7 +332,8 @@ NO existe aún:
 Crear únicamente el archivo `backend/src/main/java/com/hotel/pms/repository/GuestRepository.java`
 (interfaz que extienda `JpaRepository<Guest, Long>`, anotada con `@Repository`), sin modificar ningún otro archivo.
 
-### Impacto de este checkpoint
-- Archivos creados/modificados: solo `docs/BITACORA.md`.
-- Riesgo: NULO (solo documentación, no se toca código).
 ---
+
+## 📍 Checkpoint Fase 3 Completada
+
+Se completó el módulo de Huéspedes (Fase 3) de forma exitosa: se crearon el repositorio (`GuestRepository`), el servicio (`GuestService` con validación ESCNNA para menores), los DTOs (`GuestRequestDTO`, `GuestResponseDTO`), el controlador (`GuestController`) y los 3 tests de validación ESCNNA (adulto, menor con autorización y menor sin autorización), todos en verde. No se modificó código de otros módulos.
