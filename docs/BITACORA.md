@@ -379,3 +379,46 @@ Se completó el módulo de Facturación DIAN (Fase 7) de forma exitosa: se implemen
 ## ?? Checkpoint Fase 8 Completada
 
 Se implementó la entidad de auditoría y el módulo de reportes en PDF por rango de fechas, con validación estricta de rol (solo ADMIN).
+
+
+---
+
+## ?? Checkpoint Fase 9 (Autenticación y Seguridad) - Jornada 23/11/2026
+
+### Objetivo de la sesión
+Implementar la base de seguridad del backend: entidad y repositorio de usuarios, servicio de usuarios con encriptación BCrypt, autenticación JWT, filtro de validación de token, configuración de seguridad con roles, usuario administrador por defecto y pruebas del controlador de autenticación.
+
+### Archivos creados/modificados en esta jornada
+- Creados:
+  - backend/src/main/java/com/hotel/pms/model/User.java
+  - backend/src/main/java/com/hotel/pms/repository/UserRepository.java
+  - backend/src/main/java/com/hotel/pms/service/UserService.java
+  - backend/src/main/java/com/hotel/pms/service/CustomUserDetailsService.java
+  - backend/src/main/java/com/hotel/pms/service/JwtService.java
+  - backend/src/main/java/com/hotel/pms/controller/AuthController.java
+  - backend/src/main/java/com/hotel/pms/controller/UserController.java
+  - backend/src/main/java/com/hotel/pms/dto/UserRequestDTO.java
+  - backend/src/main/java/com/hotel/pms/dto/UserResponseDTO.java
+  - backend/src/main/java/com/hotel/pms/config/SecurityConfig.java
+  - backend/src/main/java/com/hotel/pms/config/JwtAuthenticationFilter.java
+  - backend/src/main/java/com/hotel/pms/config/DataInitializer.java
+  - backend/src/main/resources/db/migration/V12__create_user.sql
+  - backend/src/test/java/com/hotel/pms/controller/AuthControllerTest.java
+- Modificados:
+  - backend/pom.xml (dependencias Spring Security y JJWT)
+  - backend/src/main/resources/application.yaml (server.port: 9090)
+
+### Verificación
+- Compilación: mvn -q compile ? BUILD SUCCESS.
+- Pruebas: mvn test -Dtest=AuthControllerTest ? Tests run: 2, Failures: 0, Errors: 0 (login exitoso retorna token; credenciales inválidas lanzan BadCredentialsException, mapeada por Spring Security a HTTP 401).
+
+### Observaciones técnicas
+- La prueba de credenciales inválidas valida la excepción en unidad; el código HTTP 401 real lo garantiza el filtro/cadena de seguridad de Spring Security en tiempo de ejecución.
+- GuestRepository ya existía desde la Fase 3 (no es tarea pendiente).
+- Quedan sin commitear archivos no relacionados (.opencode/, .vscode/, docs/INFORME_PROYECTO.md) para no mezclar tareas (Regla de Oro).
+
+### Pendientes para la siguiente jornada
+- Auditorio, Restaurante/Bar, Night Audit, Frontend e integración (Fases 10-14).
+- Ajustar schema Flyway (V6b/V6c no aplicadas por nombres con letras) y migración de total_paid.
+- Mejorar manejo centralizado de errores (@RestControllerAdvice) y tests de seguridad/roles.
+

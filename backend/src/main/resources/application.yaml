@@ -3,3 +3,6 @@ spring:
     name: pms
   profiles:
     active: local
+
+server:
+  port: 9090
