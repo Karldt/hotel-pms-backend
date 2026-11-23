@@ -365,3 +365,10 @@ Se completó el módulo de Pagos (Fase 6) de forma exitosa: se implementaron los p
 ## ?? Checkpoint Fase 6-B Completada
 
 Se completó el módulo de Caja y Tesorería (Fase 6-B) de forma exitosa: se implementaron las entidades de Caja, Transacciones y Anticipos, el arqueo diario, las métricas gerenciales (separando ingresos reales de cuentas por cobrar) y la validación matemática mediante tests.
+
+
+---
+
+## ?? Checkpoint Fase 7 Completada
+
+Se completó el módulo de Facturación DIAN (Fase 7) de forma exitosa: se implementó la generación de facturas (simulando CUF/CUFE), el cálculo de impuestos (IVA, ICA, turismo), la generación de PDFs y la integración con el Check-Out automático (cambio de habitación a LIMPIEZA).

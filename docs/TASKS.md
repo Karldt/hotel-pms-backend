@@ -128,18 +128,18 @@
 ---
 
 ## ⏳ FASE 7: Módulo Facturación Electrónica (Invoice) - DIAN Colombia
-- [ ] Tarea 1: Crear migración `V7__create_invoice.sql` (con campos CUF, CUFE, resolución DIAN)
-- [ ] Tarea 2: Crear entidad `Invoice.java` (con todos los campos obligatorios DIAN)
-- [ ] Tarea 3: Crear `InvoiceRepository.java`
-- [ ] Tarea 4: Crear `InvoiceService.java` (con cálculo de impuestos: IVA 19%, ICA, turismo)
-- [ ] Tarea 5: Crear DTO y Controller
-- [ ] Tarea 6: Implementar generación de XML UBL 2.1 (simulación)
-- [ ] Tarea 7: Implementar firma digital (simulación)
-- [ ] Tarea 8: Implementar envío a DIAN (simulación)
-- [ ] Tarea 9: Generar PDF de factura (simulación)
-- [ ] Tarea 10: Enviar factura al email del huésped (simulación)
-- [ ] Tarea 11: Crear tests
-- [ ] Tarea 12: Commit atómico
+- [x] Tarea 1: Crear migración `V7__create_invoice.sql` (con campos CUF, CUFE, resolución DIAN)
+- [x] Tarea 2: Crear entidad `Invoice.java` (con todos los campos obligatorios DIAN)
+- [x] Tarea 3: Crear `InvoiceRepository.java`
+- [x] Tarea 4: Crear `InvoiceService.java` (con cálculo de impuestos: IVA 19%, ICA, turismo)
+- [x] Tarea 5: Crear DTO y Controller
+- [x] Tarea 6: Implementar generación de XML UBL 2.1 (simulación)
+- [x] Tarea 7: Implementar firma digital (simulación)
+- [x] Tarea 8: Implementar envío a DIAN (simulación)
+- [x] Tarea 9: Generar PDF de factura (simulación)
+- [x] Tarea 10: Enviar factura al email del huésped (simulación)
+- [x] Tarea 11: Crear tests
+- [x] Tarea 12: Commit atómico
 
 **Campos obligatorios DIAN:**
 - Emisor: NIT, razón social, régimen fiscal, dirección, teléfono, código CIIU (5511), resolución DIAN
