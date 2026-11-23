@@ -44,7 +44,7 @@
 - [x] Tarea 5: Crear `GuestDTO.java`
 - [x] Tarea 6: Crear `GuestController.java`
 - [x] Tarea 7: Implementar validación de documentos de acompañantes menores (Ley 679/2001, Ley 1336/2009 ESCNNA)
-- [x] Tarea 8: Implementar registro para Tarjeta de Registro de Alojamiento (TRA - Ley 2068/2020)
+- [ ] Tarea 8: Implementar registro para Tarjeta de Registro de Alojamiento (TRA - Ley 2068/2020)
 - [x] Tarea 9: Crear tests
 - [x] Tarea 10: Commit atómico
 
@@ -62,7 +62,7 @@
 - [x] Tarea 4: Crear `ReservationService.java` (con reglas de negocio)
 - [x] Tarea 5: Crear `ReservationDTO.java`
 - [x] Tarea 6: Crear `ReservationController.java`
-- [x] Tarea 7: Implementar reglas de negocio:
+- [ ] Tarea 7: Implementar reglas de negocio:
   - Early Departure Fee: 1 noche de penalidad si sale antes
   - No-Show: 1 noche de penalidad si no llega
   - Cancelación: gratis si avisa 24-48h antes, 1 noche si avisa tarde
@@ -80,7 +80,7 @@
 - [x] Tarea 6: Crear `FolioService.java` (con reglas de posteo de cargos)
 - [x] Tarea 7: Crear `ChargeService.java` (con validación de huésped check-in activo)
 - [x] Tarea 8: Crear DTOs y Controllers
-- [x] Tarea 9: Implementar reglas:
+- [ ] Tarea 9: Implementar reglas:
   - No se puede postear cargo a huésped ya check-out
   - Cada cargo debe tener: habitación, huésped, monto, impuesto, outlet, empleado, fecha/hora
   - Split bills (dividir cuenta entre varios huéspedes)
@@ -95,7 +95,7 @@
 - [x] Tarea 3: Crear `PaymentRepository.java`
 - [x] Tarea 4: Crear `PaymentService.java` (con validación de montos y conciliación)
 - [x] Tarea 5: Crear DTO y Controller
-- [x] Tarea 6: Implementar medios de pago:
+- [ ] Tarea 6: Implementar medios de pago:
   - Nacionales: Efectivo (COP), Tarjetas (Visa/MC/Amex), PSE, Nequi, Daviplata
   - Internacionales: Tarjetas extranjeras (registro de moneda origen), Divisas (USD/EUR)
   - Pago mixto (múltiples métodos en un folio)
@@ -115,13 +115,13 @@
 - [x] Tarea 8: Crear `CashReconciliationService.java` (arqueo automático)
 - [x] Tarea 9: Crear `AccountingMetricsService.java` (cálculo de ADR, RevPAR, GOPPAR, etc.)
 - [x] Tarea 10: Crear DTOs y Controller (protegido: solo ADMIN, MANAGER, CAJERO)
-- [x] Tarea 11: Implementar reglas contables:
+- [ ] Tarea 11: Implementar reglas contables:
   - Anticipo NO es ingreso (es pasivo "Anticipo de clientes")
   - Al check-in: anticipo se aplica al folio y se convierte en ingreso devengado
   - Factura se emite por valor TOTAL, mostrando total/pagado/saldo pendiente
-- [x] Tarea 12: Implementar Arqueo Diario de Caja (fondo inicial + ingresos - egresos = saldo teórico vs físico)
-- [x] Tarea 13: Implementar Balance por Rango de Fechas (fecha inicio/fin ingresada por admin)
-- [x] Tarea 14: Implementar Dashboard de Métricas Gerenciales (ADR, RevPAR, Ocupación%, GOPPAR, CxC, Ticket promedio)
+- [ ] Tarea 12: Implementar Arqueo Diario de Caja (fondo inicial + ingresos - egresos = saldo teórico vs físico)
+- [ ] Tarea 13: Implementar Balance por Rango de Fechas (fecha inicio/fin ingresada por admin)
+- [ ] Tarea 14: Implementar Dashboard de Métricas Gerenciales (ADR, RevPAR, Ocupación%, GOPPAR, CxC, Ticket promedio)
 - [x] Tarea 15: Crear tests contables (validar que los números cuadren)
 - [x] Tarea 16: Commit atómico
 
@@ -133,11 +133,11 @@
 - [x] Tarea 3: Crear `InvoiceRepository.java`
 - [x] Tarea 4: Crear `InvoiceService.java` (con cálculo de impuestos: IVA 19%, ICA, turismo)
 - [x] Tarea 5: Crear DTO y Controller
-- [x] Tarea 6: Implementar generación de XML UBL 2.1 (simulación)
-- [x] Tarea 7: Implementar firma digital (simulación)
-- [x] Tarea 8: Implementar envío a DIAN (simulación)
-- [x] Tarea 9: Generar PDF de factura (simulación)
-- [x] Tarea 10: Enviar factura al email del huésped (simulación)
+- [ ] Tarea 6: Implementar generación de XML UBL 2.1 (simulación)
+- [ ] Tarea 7: Implementar firma digital (simulación)
+- [ ] Tarea 8: Implementar envío a DIAN (simulación)
+- [ ] Tarea 9: Generar PDF de factura (simulación)
+- [ ] Tarea 10: Enviar factura al email del huésped (simulación)
 - [x] Tarea 11: Crear tests
 - [x] Tarea 12: Commit atómico
 
@@ -154,18 +154,18 @@
 - [x] Tarea 1: Crear migración `V8__create_audit_log.sql`
 - [x] Tarea 2: Crear entidad `AuditLog.java` (con campos: timestamp, usuario, acción, entidad, datos antes/después, IP, módulo)
 - [x] Tarea 3: Crear `AuditLogRepository.java`
-- [x] Tarea 4: Crear `AuditService.java` (para consultar y generar reportes)
-- [x] Tarea 5: Crear anotación personalizada `@Auditable`
-- [x] Tarea 6: Crear Aspecto AOP para interceptar métodos anotados
-- [x] Tarea 7: Crear `AuditController.java` (protegido: solo ADMIN, MANAGER, SUPERVISOR)
-- [x] Tarea 8: Implementar reportes:
+- [ ] Tarea 4: Crear `AuditService.java` (para consultar y generar reportes)
+- [ ] Tarea 5: Crear anotación personalizada `@Auditable`
+- [ ] Tarea 6: Crear Aspecto AOP para interceptar métodos anotados
+- [ ] Tarea 7: Crear `AuditController.java` (protegido: solo ADMIN, MANAGER, SUPERVISOR)
+- [ ] Tarea 8: Implementar reportes:
   - Actividad por usuario
   - Modificaciones de reservas
   - Anulaciones de facturas
   - Cambios en folios
   - Inicios/cierres de sesión
   - Alertas de seguridad
-- [x] Tarea 9: Crear tests
+- [ ] Tarea 9: Crear tests
 - [x] Tarea 10: Commit atómico
 
 > Nota: Se implementaron reportes por rango de fechas protegidos solo para el rol ADMIN (ReportController).
