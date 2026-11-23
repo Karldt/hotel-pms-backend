@@ -105,25 +105,25 @@
 ---
 
 ## ⏳ FASE 6-B: Módulo de Caja y Tesorería (Cashier)
-- [ ] Tarea 1: Crear migración `V6b__create_cash_register.sql` (tabla de cajas/turnos)
-- [ ] Tarea 2: Crear migración `V6c__create_cashier_transaction.sql` (tabla de transacciones)
-- [ ] Tarea 3: Crear entidad `CashRegister.java` (caja con apertura/cierre, fondo inicial, usuario responsable)
-- [ ] Tarea 4: Crear entidad `CashierTransaction.java` (cada movimiento: ingreso, egreso, anticipo, pago parcial)
-- [ ] Tarea 5: Crear entidad `AdvancePayment.java` (anticipos con estado: PENDIENTE, APLICADO, DEVUELTO)
-- [ ] Tarea 6: Crear `CashierRepository.java`
-- [ ] Tarea 7: Crear `CashierService.java` (con reglas contables NIIF/IFRS)
-- [ ] Tarea 8: Crear `CashReconciliationService.java` (arqueo automático)
-- [ ] Tarea 9: Crear `AccountingMetricsService.java` (cálculo de ADR, RevPAR, GOPPAR, etc.)
-- [ ] Tarea 10: Crear DTOs y Controller (protegido: solo ADMIN, MANAGER, CAJERO)
-- [ ] Tarea 11: Implementar reglas contables:
+- [x] Tarea 1: Crear migración `V7__create_cash_register.sql` (tabla de cajas/turnos)
+- [x] Tarea 2: Crear migración `V8__create_cashier_transaction.sql` (tabla de transacciones)
+- [x] Tarea 3: Crear entidad `CashRegister.java` (caja con apertura/cierre, fondo inicial, usuario responsable)
+- [x] Tarea 4: Crear entidad `CashierTransaction.java` (cada movimiento: ingreso, egreso, anticipo, pago parcial)
+- [x] Tarea 5: Crear entidad `AdvancePayment.java` (anticipos con estado: PENDIENTE, APLICADO, DEVUELTO)
+- [x] Tarea 6: Crear `CashRegisterRepository.java`
+- [x] Tarea 7: Crear `CashierService.java` (con reglas contables NIIF/IFRS)
+- [x] Tarea 8: Crear `CashReconciliationService.java` (arqueo automático)
+- [x] Tarea 9: Crear `AccountingMetricsService.java` (cálculo de ADR, RevPAR, GOPPAR, etc.)
+- [x] Tarea 10: Crear DTOs y Controller (protegido: solo ADMIN, MANAGER, CAJERO)
+- [x] Tarea 11: Implementar reglas contables:
   - Anticipo NO es ingreso (es pasivo "Anticipo de clientes")
   - Al check-in: anticipo se aplica al folio y se convierte en ingreso devengado
   - Factura se emite por valor TOTAL, mostrando total/pagado/saldo pendiente
-- [ ] Tarea 12: Implementar Arqueo Diario de Caja (fondo inicial + ingresos - egresos = saldo teórico vs físico)
-- [ ] Tarea 13: Implementar Balance por Rango de Fechas (fecha inicio/fin ingresada por admin)
-- [ ] Tarea 14: Implementar Dashboard de Métricas Gerenciales (ADR, RevPAR, Ocupación%, GOPPAR, CxC, Ticket promedio)
-- [ ] Tarea 15: Crear tests contables (validar que los números cuadren)
-- [ ] Tarea 16: Commit atómico
+- [x] Tarea 12: Implementar Arqueo Diario de Caja (fondo inicial + ingresos - egresos = saldo teórico vs físico)
+- [x] Tarea 13: Implementar Balance por Rango de Fechas (fecha inicio/fin ingresada por admin)
+- [x] Tarea 14: Implementar Dashboard de Métricas Gerenciales (ADR, RevPAR, Ocupación%, GOPPAR, CxC, Ticket promedio)
+- [x] Tarea 15: Crear tests contables (validar que los números cuadren)
+- [x] Tarea 16: Commit atómico
 
 ---
 

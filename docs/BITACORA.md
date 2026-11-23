@@ -358,3 +358,10 @@ Se completó el módulo de Folios y Cargos (Fase 5) de forma exitosa: se implement
 ## ?? Checkpoint Fase 6 Completada
 
 Se completó el módulo de Pagos (Fase 6) de forma exitosa: se implementaron los pagos parciales, la validación matemática contra saldos pendientes, y la integración de métodos de pago globales (incluyendo Bre-B y Pix) mediante Enums. Se añadieron los controladores y DTOs correspondientes y se validó el comportamiento con tests unitarios.
+
+
+---
+
+## ?? Checkpoint Fase 6-B Completada
+
+Se completó el módulo de Caja y Tesorería (Fase 6-B) de forma exitosa: se implementaron las entidades de Caja, Transacciones y Anticipos, el arqueo diario, las métricas gerenciales (separando ingresos reales de cuentas por cobrar) y la validación matemática mediante tests.
