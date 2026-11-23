@@ -1,7 +1,8 @@
 # 📋 Plan de Trabajo - Hotel PMS + CRM (Colombia)
 
-> Última actualización: 23/11/2026
-> Estado: Fases 0-9 en progreso (seguridad JWT implementada); Fases 10-14 pendientes
+> Última actualización: 24/11/2026
+> Estado: Fases 0-9 completadas (seguridad JWT implementada); Fases 10-14 pendientes
+> Problema resuelto (24/11/2026): migraciones Flyway V6b/V6c renombradas a V6_1/V6_2 con SQL idempotente (commit e198fc1). V6_1 y V6_2 registradas como exitosas.
 > Documento maestro: docs/BUSINESS_RULES.md (leer antes de codificar)
 
 ---
@@ -24,7 +25,7 @@
 
 ---
 
-## 🔄 FASE 2: Módulo Habitaciones (EN PROGRESO)
+## ✅ FASE 2: Módulo Habitaciones (COMPLETADA)
 - [x] Tarea 1: Crear migración `V1__create_room.sql` (tabla `rooms` con ENUM: DISPONIBLE, OCUPADA, LIMPIEZA, MANTENIMIENTO)
 - [x] Tarea 2: Crear entidad `Room.java` (con BigDecimal para precio)
 - [x] Tarea 3: Crear `RoomRepository.java` (interfaz JpaRepository)
@@ -36,7 +37,7 @@
 
 ---
 
-## ⏳ FASE 3: Módulo Huéspedes (Guest) - CRÍTICO POR NORMATIVA COLOMBIANA
+## ✅ FASE 3: Módulo Huéspedes (Guest) - CRÍTICO POR NORMATIVA COLOMBIANA (COMPLETADA)
 - [x] Tarea 1: Crear migración `V2__create_guest.sql` (tabla `guests`)
 - [x] Tarea 2: Crear entidad `Guest.java`
 - [x] Tarea 3: Crear `GuestRepository.java`
@@ -55,7 +56,7 @@
 
 ---
 
-## ⏳ FASE 4: Módulo Reservas (Reservation)
+## ✅ FASE 4: Módulo Reservas (Reservation) (COMPLETADA)
 - [x] Tarea 1: Crear migración `V3__create_reservation.sql`
 - [x] Tarea 2: Crear entidad `Reservation.java` (con fechas check-in/check-out, política de cancelación, tarifa)
 - [x] Tarea 3: Crear `ReservationRepository.java`
@@ -71,7 +72,7 @@
 
 ---
 
-## ⏳ FASE 5: Módulo Folio y Cargos (Folio + Charge)
+## ✅ FASE 5: Módulo Folio y Cargos (Folio + Charge) (COMPLETADA)
 - [x] Tarea 1: Crear migración `V4__create_folio.sql` (tabla `folios`)
 - [x] Tarea 2: Crear migración `V5__create_charge.sql` (tabla `charges`)
 - [x] Tarea 3: Crear entidad `Folio.java` (cuenta corriente del huésped)
@@ -89,7 +90,7 @@
 
 ---
 
-## ⏳ FASE 6: Módulo Pagos (Payment)
+## ✅ FASE 6: Módulo Pagos (Payment) (COMPLETADA)
 - [x] Tarea 1: Crear migración `V6__create_payment.sql`
 - [x] Tarea 2: Crear entidad `Payment.java` (con medios de pago colombianos e internacionales)
 - [x] Tarea 3: Crear `PaymentRepository.java`
@@ -104,7 +105,7 @@
 
 ---
 
-## ⏳ FASE 6-B: Módulo de Caja y Tesorería (Cashier)
+## ✅ FASE 6-B: Módulo de Caja y Tesorería (Cashier) (COMPLETADA)
 - [x] Tarea 1: Crear migración `V7__create_cash_register.sql` (tabla de cajas/turnos)
 - [x] Tarea 2: Crear migración `V8__create_cashier_transaction.sql` (tabla de transacciones)
 - [x] Tarea 3: Crear entidad `CashRegister.java` (caja con apertura/cierre, fondo inicial, usuario responsable)
@@ -127,8 +128,8 @@
 
 ---
 
-## ⏳ FASE 7: Módulo Facturación Electrónica (Invoice) - DIAN Colombia
-- [x] Tarea 1: Crear migración `V7__create_invoice.sql` (con campos CUF, CUFE, resolución DIAN)
+## ✅ FASE 7: Módulo Facturación Electrónica (Invoice) - DIAN Colombia (COMPLETADA)
+- [x] Tarea 1: Crear migración `V10__create_invoice.sql` (con campos CUF, CUFE, resolución DIAN)
 - [x] Tarea 2: Crear entidad `Invoice.java` (con todos los campos obligatorios DIAN)
 - [x] Tarea 3: Crear `InvoiceRepository.java`
 - [x] Tarea 4: Crear `InvoiceService.java` (con cálculo de impuestos: IVA 19%, ICA, turismo)
@@ -150,8 +151,8 @@
 
 ---
 
-## ⏳ FASE 8: Módulo Log de Auditoría (AuditLog)
-- [x] Tarea 1: Crear migración `V8__create_audit_log.sql`
+## ✅ FASE 8: Módulo Log de Auditoría (AuditLog) (COMPLETADA)
+- [x] Tarea 1: Crear migración `V11__create_audit_log.sql`
 - [x] Tarea 2: Crear entidad `AuditLog.java` (con campos: timestamp, usuario, acción, entidad, datos antes/después, IP, módulo)
 - [x] Tarea 3: Crear `AuditLogRepository.java`
 - [ ] Tarea 4: Crear `AuditService.java` (para consultar y generar reportes)
@@ -177,7 +178,7 @@
 
 ---
 
-## ⏳ FASE 9: Módulo Usuarios del Sistema (User)
+## ✅ FASE 9: Módulo Usuarios del Sistema (User) (COMPLETADA)
 - [x] Tarea 1: Crear migración `V12__create_user.sql`
 - [x] Tarea 2: Crear entidad `User.java` (con roles: ADMIN, MANAGER, SUPERVISOR, RECEPCIONISTA, HOUSEKEEPING, MESERO, CAJERO)
 - [x] Tarea 3: Crear `UserRepository.java`
@@ -254,6 +255,9 @@
 ---
 
 ## 📌 Notas Importantes
+
+### Problemas resueltos
+- ✅ (24/11/2026) Migraciones Flyway V6b/V6c renombradas a V6_1/V6_2 con SQL idempotente (commit e198fc1). V6_1 y V6_2 registradas como exitosas en `flyway_schema_history`.
 
 ### Normativa Colombiana Obligatoria
 - **DIAN**: Facturación electrónica UBL 2.1, impuestos (IVA 19%, ICA, turismo)

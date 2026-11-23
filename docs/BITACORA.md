@@ -343,50 +343,50 @@ Se completÃ³ el mÃ³dulo de HuÃ©spedes (Fase 3) de forma exitosa: se crearon el r
 
 ## ?? Checkpoint Fase 4 Completada
 
-Se completó el módulo de Reservas (Fase 4) de forma exitosa: se implementaron las validaciones de fechas (check-in no en el pasado, check-out posterior al check-in), el control de traslapes (overbooking) mediante consulta en el repositorio, y la lógica exacta de transición de estados: crear una reserva no bloquea la habitación, el Check-In la pone en OCUPADA y el Check-Out la pasa a LIMPIEZA. Se añadieron los endpoints de check-in y check-out en el controlador y los tests unitarios correspondientes.
+Se completï¿½ el mï¿½dulo de Reservas (Fase 4) de forma exitosa: se implementaron las validaciones de fechas (check-in no en el pasado, check-out posterior al check-in), el control de traslapes (overbooking) mediante consulta en el repositorio, y la lï¿½gica exacta de transiciï¿½n de estados: crear una reserva no bloquea la habitaciï¿½n, el Check-In la pone en OCUPADA y el Check-Out la pasa a LIMPIEZA. Se aï¿½adieron los endpoints de check-in y check-out en el controlador y los tests unitarios correspondientes.
 
 
 ---
 
 ## ?? Checkpoint Fase 5 Completada
 
-Se completó el módulo de Folios y Cargos (Fase 5) de forma exitosa: se implementaron las entidades de Folio y Cargo, la lógica de actualización automática de saldos al postear cargos, y la regla crítica de bloqueo de cargos después del Check-Out (validada con tests unitarios). Se añadieron los controladores de folios y cargos y los DTOs correspondientes.
+Se completï¿½ el mï¿½dulo de Folios y Cargos (Fase 5) de forma exitosa: se implementaron las entidades de Folio y Cargo, la lï¿½gica de actualizaciï¿½n automï¿½tica de saldos al postear cargos, y la regla crï¿½tica de bloqueo de cargos despuï¿½s del Check-Out (validada con tests unitarios). Se aï¿½adieron los controladores de folios y cargos y los DTOs correspondientes.
 
 
 ---
 
 ## ?? Checkpoint Fase 6 Completada
 
-Se completó el módulo de Pagos (Fase 6) de forma exitosa: se implementaron los pagos parciales, la validación matemática contra saldos pendientes, y la integración de métodos de pago globales (incluyendo Bre-B y Pix) mediante Enums. Se añadieron los controladores y DTOs correspondientes y se validó el comportamiento con tests unitarios.
+Se completï¿½ el mï¿½dulo de Pagos (Fase 6) de forma exitosa: se implementaron los pagos parciales, la validaciï¿½n matemï¿½tica contra saldos pendientes, y la integraciï¿½n de mï¿½todos de pago globales (incluyendo Bre-B y Pix) mediante Enums. Se aï¿½adieron los controladores y DTOs correspondientes y se validï¿½ el comportamiento con tests unitarios.
 
 
 ---
 
 ## ?? Checkpoint Fase 6-B Completada
 
-Se completó el módulo de Caja y Tesorería (Fase 6-B) de forma exitosa: se implementaron las entidades de Caja, Transacciones y Anticipos, el arqueo diario, las métricas gerenciales (separando ingresos reales de cuentas por cobrar) y la validación matemática mediante tests.
+Se completï¿½ el mï¿½dulo de Caja y Tesorerï¿½a (Fase 6-B) de forma exitosa: se implementaron las entidades de Caja, Transacciones y Anticipos, el arqueo diario, las mï¿½tricas gerenciales (separando ingresos reales de cuentas por cobrar) y la validaciï¿½n matemï¿½tica mediante tests.
 
 
 ---
 
 ## ?? Checkpoint Fase 7 Completada
 
-Se completó el módulo de Facturación DIAN (Fase 7) de forma exitosa: se implementó la generación de facturas (simulando CUF/CUFE), el cálculo de impuestos (IVA, ICA, turismo), la generación de PDFs y la integración con el Check-Out automático (cambio de habitación a LIMPIEZA).
+Se completï¿½ el mï¿½dulo de Facturaciï¿½n DIAN (Fase 7) de forma exitosa: se implementï¿½ la generaciï¿½n de facturas (simulando CUF/CUFE), el cï¿½lculo de impuestos (IVA, ICA, turismo), la generaciï¿½n de PDFs y la integraciï¿½n con el Check-Out automï¿½tico (cambio de habitaciï¿½n a LIMPIEZA).
 
 
 ---
 
 ## ?? Checkpoint Fase 8 Completada
 
-Se implementó la entidad de auditoría y el módulo de reportes en PDF por rango de fechas, con validación estricta de rol (solo ADMIN).
+Se implementï¿½ la entidad de auditorï¿½a y el mï¿½dulo de reportes en PDF por rango de fechas, con validaciï¿½n estricta de rol (solo ADMIN).
 
 
 ---
 
-## ?? Checkpoint Fase 9 (Autenticación y Seguridad) - Jornada 23/11/2026
+## ?? Checkpoint Fase 9 (Autenticaciï¿½n y Seguridad) - Jornada 23/11/2026
 
-### Objetivo de la sesión
-Implementar la base de seguridad del backend: entidad y repositorio de usuarios, servicio de usuarios con encriptación BCrypt, autenticación JWT, filtro de validación de token, configuración de seguridad con roles, usuario administrador por defecto y pruebas del controlador de autenticación.
+### Objetivo de la sesiï¿½n
+Implementar la base de seguridad del backend: entidad y repositorio de usuarios, servicio de usuarios con encriptaciï¿½n BCrypt, autenticaciï¿½n JWT, filtro de validaciï¿½n de token, configuraciï¿½n de seguridad con roles, usuario administrador por defecto y pruebas del controlador de autenticaciï¿½n.
 
 ### Archivos creados/modificados en esta jornada
 - Creados:
@@ -408,17 +408,50 @@ Implementar la base de seguridad del backend: entidad y repositorio de usuarios,
   - backend/pom.xml (dependencias Spring Security y JJWT)
   - backend/src/main/resources/application.yaml (server.port: 9090)
 
-### Verificación
-- Compilación: mvn -q compile ? BUILD SUCCESS.
-- Pruebas: mvn test -Dtest=AuthControllerTest ? Tests run: 2, Failures: 0, Errors: 0 (login exitoso retorna token; credenciales inválidas lanzan BadCredentialsException, mapeada por Spring Security a HTTP 401).
+### Verificaciï¿½n
+- Compilaciï¿½n: mvn -q compile ? BUILD SUCCESS.
+- Pruebas: mvn test -Dtest=AuthControllerTest ? Tests run: 2, Failures: 0, Errors: 0 (login exitoso retorna token; credenciales invï¿½lidas lanzan BadCredentialsException, mapeada por Spring Security a HTTP 401).
 
-### Observaciones técnicas
-- La prueba de credenciales inválidas valida la excepción en unidad; el código HTTP 401 real lo garantiza el filtro/cadena de seguridad de Spring Security en tiempo de ejecución.
-- GuestRepository ya existía desde la Fase 3 (no es tarea pendiente).
+### Observaciones tï¿½cnicas
+- La prueba de credenciales invï¿½lidas valida la excepciï¿½n en unidad; el cï¿½digo HTTP 401 real lo garantiza el filtro/cadena de seguridad de Spring Security en tiempo de ejecuciï¿½n.
+- GuestRepository ya existï¿½a desde la Fase 3 (no es tarea pendiente).
 - Quedan sin commitear archivos no relacionados (.opencode/, .vscode/, docs/INFORME_PROYECTO.md) para no mezclar tareas (Regla de Oro).
 
 ### Pendientes para la siguiente jornada
-- Auditorio, Restaurante/Bar, Night Audit, Frontend e integración (Fases 10-14).
-- Ajustar schema Flyway (V6b/V6c no aplicadas por nombres con letras) y migración de total_paid.
+- Auditorio, Restaurante/Bar, Night Audit, Frontend e integraciï¿½n (Fases 10-14).
+- ~~Ajustar schema Flyway (V6b/V6c no aplicadas por nombres con letras)~~ âœ… RESUELTO (24/11/2026, commit e198fc1) y migraciï¿½n de total_paid.
 - Mejorar manejo centralizado de errores (@RestControllerAdvice) y tests de seguridad/roles.
+
+---
+
+## ðŸ“… SesiÃ³n: 24/11/2026 - CorrecciÃ³n de Migraciones Flyway (V6b/V6c)
+
+### DuraciÃ³n
+SesiÃ³n corta (investigaciÃ³n + fix + commit)
+
+### Objetivo de la sesiÃ³n
+Corregir el orden de las migraciones Flyway V6b y V6c, que no eran aplicadas por tener letras en el nombre de versiÃ³n, renombrÃ¡ndolas a V6_1 y V6_2 con SQL idempotente y habilitando `out-of-order: true`.
+
+### Acciones realizadas
+1. InvestigaciÃ³n: listado de migraciones, consulta de `flyway_schema_history`, verificaciÃ³n de columnas en BD (`folios.total_paid` pre-existente sin COMMENT; `payments.payment_method` VARCHAR(50) con COMMENT antiguo). Tablas vacÃ­as (sin riesgo de datos).
+2. Renombrado:
+   - `V6b__add_total_paid_to_folio.sql` â†’ `V6_1__add_total_paid_to_folio.sql`
+   - `V6c__add_bre_b_and_pix_payment_methods.sql` â†’ `V6_2__add_bre_b_and_pix_payment_methods.sql`
+3. SQL idempotente: `V6_1` usa bloque condicional contra `INFORMATION_SCHEMA` (MySQL no soporta `ADD COLUMN IF NOT EXISTS`).
+4. ConfiguraciÃ³n: `spring.flyway.out-of-order: true` en `application.yaml` (necesario porque 6.1/6.2 < 12 ya aplicadas).
+5. ReparaciÃ³n de Flyway: eliminado registro fallido de `6.1` (success=0) para reintentar.
+6. VerificaciÃ³n: `mvnw clean test` â†’ BUILD SUCCESS (24 tests, 0 fallos/errores).
+7. `flyway_schema_history`: `6.1` y `6.2` registradas como exitosas.
+8. Commit atÃ³mico: `e198fc1` â€” `fix(flyway): renombrar V6b/V6c a V6_1/V6_2 con SQL idempotente`.
+
+### Resultado
+- âœ… Migraciones V6b/V6c resueltas y registradas en Flyway.
+- âœ… 24 tests pasando (BUILD SUCCESS).
+- âœ… Working tree limpio (excepto archivos no relacionados: .opencode/, .vscode/, docs/INFORME_PROYECTO.md).
+
+### Pendientes para la prÃ³xima sesiÃ³n
+1. Auditorio, Restaurante/Bar, Night Audit, Frontend e integraciÃ³n (Fases 10-14).
+2. Sub-tareas de negocio pendientes (TRA, Early Departure Fee, No-Show, CancelaciÃ³n, medios de pago, reglas contables, XML DIAN, servicio de auditorÃ­a).
+3. Mejorar manejo centralizado de errores (`@RestControllerAdvice`) y tests de seguridad/roles.
+4. (Opcional) MigraciÃ³n `V6_3` para aplicar COMMENT faltante en `folios.total_paid` de la BD actual.
 
