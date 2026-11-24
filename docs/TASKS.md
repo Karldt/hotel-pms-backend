@@ -188,6 +188,7 @@
 - [x] Tarea 7: Crear DTO y Controller
 - [x] Tarea 8: Crear tests
 - [x] Tarea 9: Commit atómico
+- [x] Manejo centralizado de errores (@RestControllerAdvice) (commit a78843f)
 
 ---
 
@@ -258,6 +259,9 @@
 
 ### Problemas resueltos
 - ✅ (24/11/2026) Migraciones Flyway V6b/V6c renombradas a V6_1/V6_2 con SQL idempotente (commit e198fc1). V6_1 y V6_2 registradas como exitosas en `flyway_schema_history`.
+- (24/11/2026) Manejo centralizado de errores con @RestControllerAdvice (commit a78843f).
+- (24/11/2026) Validaciones Bean Validation en entidades + fechas y capitalizacion (commit dbf9d64).
+- (24/11/2026) Room.status y roomType convertidos a enums anidados (commit 89cd7bc).
 
 ### Normativa Colombiana Obligatoria
 - **DIAN**: Facturación electrónica UBL 2.1, impuestos (IVA 19%, ICA, turismo)

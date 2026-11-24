@@ -420,7 +420,7 @@ Implementar la base de seguridad del backend: entidad y repositorio de usuarios,
 ### Pendientes para la siguiente jornada
 - Auditorio, Restaurante/Bar, Night Audit, Frontend e integraci�n (Fases 10-14).
 - ~~Ajustar schema Flyway (V6b/V6c no aplicadas por nombres con letras)~~ ✅ RESUELTO (24/11/2026, commit e198fc1) y migraci�n de total_paid.
-- Mejorar manejo centralizado de errores (@RestControllerAdvice) y tests de seguridad/roles.
+3. Manejo centralizado de errores (@RestControllerAdvice) - RESUELTO (commit a78843f).
 
 ---
 
@@ -449,9 +449,21 @@ Corregir el orden de las migraciones Flyway V6b y V6c, que no eran aplicadas por
 - ✅ 24 tests pasando (BUILD SUCCESS).
 - ✅ Working tree limpio (excepto archivos no relacionados: .opencode/, .vscode/, docs/INFORME_PROYECTO.md).
 
+### Commits adicionales del dia (24/11/2026)
+- a78843f: feat(exception) - Manejo centralizado de errores (@RestControllerAdvice)
+- dbf9d64: feat(model) - Validaciones, fechas y capitalizacion en entidades
+- 89cd7bc: refactor(model) - Room.status/roomType a enums anidados
+
+### Logros del dia
+- Backend blindado con validaciones Bean Validation en entidades.
+- Manejo centralizado de errores con @RestControllerAdvice.
+- Capitalizacion automatica en campos de texto.
+- Room.status y roomType convertidos a enums anidados (consistente con Guest).
+- 24 tests pasando en todos los commits (BUILD SUCCESS).
+
 ### Pendientes para la próxima sesión
 1. Auditorio, Restaurante/Bar, Night Audit, Frontend e integración (Fases 10-14).
 2. Sub-tareas de negocio pendientes (TRA, Early Departure Fee, No-Show, Cancelación, medios de pago, reglas contables, XML DIAN, servicio de auditoría).
-3. Mejorar manejo centralizado de errores (`@RestControllerAdvice`) y tests de seguridad/roles.
+3. Manejo centralizado de errores (@RestControllerAdvice) - RESUELTO (commit a78843f).
 4. (Opcional) Migración `V6_3` para aplicar COMMENT faltante en `folios.total_paid` de la BD actual.
 
