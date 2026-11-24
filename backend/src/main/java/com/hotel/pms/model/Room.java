@@ -2,6 +2,8 @@ package com.hotel.pms.model;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -19,6 +21,20 @@ import java.time.LocalDateTime;
 @Table(name = "rooms")
 public class Room {
 
+    public enum RoomStatus {
+        DISPONIBLE,
+        OCUPADA,
+        LIMPIEZA,
+        MANTENIMIENTO
+    }
+
+    public enum RoomType {
+        INDIVIDUAL,
+        DOBLE,
+        SUITE,
+        FAMILIAR
+    }
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -28,10 +44,10 @@ public class Room {
     @Column(name = "room_number", nullable = false, unique = true, length = 20)
     private String roomNumber;
 
-    @NotBlank
-    @Size(max = 50)
+    @NotNull
+    @Enumerated(EnumType.STRING)
     @Column(name = "room_type", nullable = false, length = 50)
-    private String roomType;
+    private RoomType roomType;
 
     @NotNull
     @Column(nullable = false)
@@ -45,10 +61,10 @@ public class Room {
     @Column(name = "price_per_night", nullable = false, precision = 12, scale = 2)
     private BigDecimal pricePerNight;
 
-    @NotBlank
-    @Size(max = 20)
+    @NotNull
+    @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
-    private String status;
+    private RoomStatus status;
 
     @Size(max = 500)
     @Column(columnDefinition = "TEXT")
@@ -63,8 +79,8 @@ public class Room {
     public Room() {
     }
 
-    public Room(String roomNumber, String roomType, Integer floor, Integer capacity,
-                BigDecimal pricePerNight, String status, String description) {
+    public Room(String roomNumber, RoomType roomType, Integer floor, Integer capacity,
+                BigDecimal pricePerNight, RoomStatus status, String description) {
         this.roomNumber = roomNumber;
         this.roomType = roomType;
         this.floor = floor;
@@ -103,11 +119,11 @@ public class Room {
         this.roomNumber = roomNumber;
     }
 
-    public String getRoomType() {
+    public RoomType getRoomType() {
         return roomType;
     }
 
-    public void setRoomType(String roomType) {
+    public void setRoomType(RoomType roomType) {
         this.roomType = roomType;
     }
 
@@ -135,11 +151,11 @@ public class Room {
         this.pricePerNight = pricePerNight;
     }
 
-    public String getStatus() {
+    public RoomStatus getStatus() {
         return status;
     }
 
-    public void setStatus(String status) {
+    public void setStatus(RoomStatus status) {
         this.status = status;
     }
 

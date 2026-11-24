@@ -39,11 +39,11 @@ class RoomServiceTest {
         sampleRoom = new Room();
         sampleRoom.setId(1L);
         sampleRoom.setRoomNumber("101");
-        sampleRoom.setRoomType("INDIVIDUAL");
+        sampleRoom.setRoomType(Room.RoomType.INDIVIDUAL);
         sampleRoom.setFloor(1);
         sampleRoom.setCapacity(2);
         sampleRoom.setPricePerNight(new BigDecimal("150000.00"));
-        sampleRoom.setStatus("DISPONIBLE");
+        sampleRoom.setStatus(Room.RoomStatus.DISPONIBLE);
         sampleRoom.setDescription("Habitación con vista al jardín");
     }
 

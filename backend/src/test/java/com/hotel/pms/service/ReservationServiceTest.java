@@ -42,11 +42,11 @@ class ReservationServiceTest {
         sampleRoom = new Room();
         sampleRoom.setId(1L);
         sampleRoom.setRoomNumber("101");
-        sampleRoom.setRoomType("INDIVIDUAL");
+        sampleRoom.setRoomType(Room.RoomType.INDIVIDUAL);
         sampleRoom.setFloor(1);
         sampleRoom.setCapacity(2);
         sampleRoom.setPricePerNight(new java.math.BigDecimal("150000.00"));
-        sampleRoom.setStatus("DISPONIBLE");
+        sampleRoom.setStatus(Room.RoomStatus.DISPONIBLE);
 
         sampleReservation = new Reservation();
         sampleReservation.setRoom(sampleRoom);
@@ -67,7 +67,7 @@ class ReservationServiceTest {
 
         // Assert
         assertNotNull(saved);
-        assertEquals("DISPONIBLE", sampleRoom.getStatus());
+        assertEquals(Room.RoomStatus.DISPONIBLE, sampleRoom.getStatus());
         verify(reservationRepository, times(1)).existsOverlapping(eq(1L), any(LocalDate.class), any(LocalDate.class));
         verify(reservationRepository, times(1)).save(sampleReservation);
         verify(roomRepository, never()).save(any(Room.class));
@@ -113,7 +113,7 @@ class ReservationServiceTest {
 
         // Assert
         assertEquals("COMPLETADA", sampleReservation.getStatus());
-        assertEquals("LIMPIEZA", sampleRoom.getStatus());
+        assertEquals(Room.RoomStatus.LIMPIEZA, sampleRoom.getStatus());
         verify(reservationRepository, times(1)).findById(1L);
         verify(reservationRepository, times(1)).save(sampleReservation);
         verify(roomRepository, times(1)).save(sampleRoom);

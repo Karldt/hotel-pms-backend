@@ -50,7 +50,7 @@ public class ReservationService {
         reservation.setStatus("EN_CURSO");
 
         Room room = reservation.getRoom();
-        room.setStatus("OCUPADA");
+        room.setStatus(Room.RoomStatus.OCUPADA);
 
         reservationRepository.save(reservation);
         roomRepository.save(room);
@@ -66,7 +66,7 @@ public class ReservationService {
         reservation.setStatus("COMPLETADA");
 
         Room room = reservation.getRoom();
-        room.setStatus("LIMPIEZA");
+        room.setStatus(Room.RoomStatus.LIMPIEZA);
 
         reservationRepository.save(reservation);
         roomRepository.save(room);

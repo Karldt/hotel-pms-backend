@@ -73,7 +73,7 @@ public class AccountingMetricsService {
         }
         long occupied = 0;
         for (Room room : rooms) {
-            if (room.getStatus() != null && "OCUPADA".equalsIgnoreCase(room.getStatus())) {
+            if (room.getStatus() == Room.RoomStatus.OCUPADA) {
                 occupied++;
             }
         }
