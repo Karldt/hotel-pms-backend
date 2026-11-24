@@ -10,6 +10,9 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -22,16 +25,21 @@ public class Payment {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotNull
     @ManyToOne
     @JoinColumn(name = "folio_id", nullable = false)
     private Folio folio;
 
+    @NotNull
     @Column(nullable = false, precision = 12, scale = 2)
     private BigDecimal amount;
 
+    @NotBlank
+    @Size(max = 50)
     @Column(name = "payment_method", nullable = false, length = 50)
     private String paymentMethod;
 
+    @NotNull
     @Column(name = "payment_date", nullable = false)
     private LocalDateTime paymentDate;
 

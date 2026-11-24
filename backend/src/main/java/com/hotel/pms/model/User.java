@@ -8,6 +8,9 @@ import jakarta.persistence.Id;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
 import java.time.LocalDateTime;
 
@@ -19,18 +22,26 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank
+    @Size(max = 100)
     @Column(nullable = false, unique = true, length = 100)
     private String username;
 
+    @NotBlank
+    @Size(max = 255)
     @Column(nullable = false, length = 255)
     private String password;
 
+    @Size(max = 150)
     @Column(name = "full_name", length = 150)
     private String fullName;
 
+    @NotBlank
+    @Size(max = 50)
     @Column(nullable = false, length = 50)
     private String role;
 
+    @NotNull
     @Column(name = "is_active", nullable = false)
     private Boolean isActive;
 

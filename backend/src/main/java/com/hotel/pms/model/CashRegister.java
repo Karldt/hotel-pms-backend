@@ -8,6 +8,9 @@ import jakarta.persistence.Id;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -20,18 +23,23 @@ public class CashRegister {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank
+    @Size(max = 150)
     @Column(name = "user_name", nullable = false, length = 150)
     private String userName;
 
+    @NotNull
     @Column(name = "initial_fund", nullable = false, precision = 12, scale = 2)
     private BigDecimal initialFund;
 
+    @NotNull
     @Column(name = "opening_date", nullable = false)
     private LocalDateTime openingDate;
 
     @Column(name = "closing_date")
     private LocalDateTime closingDate;
 
+    @NotNull
     @Column(name = "theoretical_balance", nullable = false, precision = 12, scale = 2)
     private BigDecimal theoreticalBalance;
 
@@ -41,6 +49,8 @@ public class CashRegister {
     @Column(precision = 12, scale = 2)
     private BigDecimal difference;
 
+    @NotBlank
+    @Size(max = 20)
     @Column(nullable = false, length = 20)
     private String status;
 

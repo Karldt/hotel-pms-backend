@@ -5,7 +5,12 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.PrePersist;
+import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -18,24 +23,34 @@ public class Room {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "room_number", nullable = false, unique = true)
+    @NotBlank
+    @Size(max = 20)
+    @Column(name = "room_number", nullable = false, unique = true, length = 20)
     private String roomNumber;
 
-    @Column(name = "room_type", nullable = false)
+    @NotBlank
+    @Size(max = 50)
+    @Column(name = "room_type", nullable = false, length = 50)
     private String roomType;
 
+    @NotNull
     @Column(nullable = false)
     private Integer floor;
 
+    @NotNull
     @Column(nullable = false)
     private Integer capacity;
 
+    @NotNull
     @Column(name = "price_per_night", nullable = false, precision = 12, scale = 2)
     private BigDecimal pricePerNight;
 
-    @Column(nullable = false)
+    @NotBlank
+    @Size(max = 20)
+    @Column(nullable = false, length = 20)
     private String status;
 
+    @Size(max = 500)
     @Column(columnDefinition = "TEXT")
     private String description;
 
@@ -57,6 +72,19 @@ public class Room {
         this.pricePerNight = pricePerNight;
         this.status = status;
         this.description = description;
+    }
+
+    @PrePersist
+    protected void onCreate() {
+        this.description = capitalizeWords(this.description);
+        this.createdAt = LocalDateTime.now();
+        this.updatedAt = LocalDateTime.now();
+    }
+
+    @PreUpdate
+    protected void onUpdate() {
+        this.description = capitalizeWords(this.description);
+        this.updatedAt = LocalDateTime.now();
     }
 
     public Long getId() {
@@ -137,5 +165,25 @@ public class Room {
 
     public void setUpdatedAt(LocalDateTime updatedAt) {
         this.updatedAt = updatedAt;
+    }
+
+    /**
+     * Capitaliza la primera letra de cada palabra del texto recibido.
+     * Disponible para campos de texto de la entidad (ej. descripciones).
+     */
+    protected static String capitalizeWords(String text) {
+        if (text == null || text.isBlank()) {
+            return text;
+        }
+        String[] words = text.trim().split("\\s+");
+        StringBuilder sb = new StringBuilder();
+        for (String word : words) {
+            if (!word.isEmpty()) {
+                sb.append(Character.toUpperCase(word.charAt(0)))
+                   .append(word.substring(1).toLowerCase())
+                   .append(' ');
+            }
+        }
+        return sb.toString().trim();
     }
 }

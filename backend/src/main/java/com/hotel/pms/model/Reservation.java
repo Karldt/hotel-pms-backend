@@ -10,6 +10,9 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -23,23 +26,30 @@ public class Reservation {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotNull
     @ManyToOne
     @JoinColumn(name = "room_id", nullable = false)
     private Room room;
 
+    @NotNull
     @ManyToOne
     @JoinColumn(name = "guest_id", nullable = false)
     private Guest guest;
 
+    @NotNull
     @Column(name = "check_in_date", nullable = false)
     private LocalDate checkInDate;
 
+    @NotNull
     @Column(name = "check_out_date", nullable = false)
     private LocalDate checkOutDate;
 
+    @NotBlank
+    @Size(max = 20)
     @Column(nullable = false, length = 20)
     private String status;
 
+    @NotNull
     @Column(name = "total_price", nullable = false, precision = 12, scale = 2)
     private BigDecimal totalPrice;
 

@@ -7,7 +7,14 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.PrePersist;
+import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -36,34 +43,53 @@ public class Guest {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotNull
     @Enumerated(EnumType.STRING)
     @Column(name = "document_type", nullable = false)
     private DocumentType documentType;
 
+    @NotBlank
+    @Size(max = 30)
+    @Pattern(regexp = "^[A-Za-z0-9]+$")
     @Column(name = "document_number", nullable = false, unique = true, length = 30)
     private String documentNumber;
 
+    @NotBlank
+    @Size(max = 150)
+    @Pattern(regexp = "^[A-Za-zÁÉÍÓÚáéíóúÑñ\\s]+$")
     @Column(name = "full_name", nullable = false, length = 150)
     private String fullName;
 
+    @NotBlank
+    @Size(max = 100)
+    @Pattern(regexp = "^[A-Za-zÁÉÍÓÚáéíóúÑñ\\s]+$")
     @Column(nullable = false, length = 100)
     private String nationality;
 
+    @NotBlank
+    @Email
+    @Size(max = 150)
     @Column(nullable = false, unique = true, length = 150)
     private String email;
 
+    @Pattern(regexp = "^[0-9]{10}$", message = "El teléfono debe tener 10 dígitos")
     @Column(length = 20)
     private String phone;
 
+    @NotNull
     @Column(name = "birth_date", nullable = false)
     private LocalDate birthDate;
 
+    @NotNull
     @Column(name = "is_minor", nullable = false)
     private Boolean isMinor;
 
+    @Size(max = 150)
+    @Pattern(regexp = "^[A-Za-zÁÉÍÓÚáéíóúÑñ\\s]+$")
     @Column(name = "adult_companion_name", length = 150)
     private String adultCompanionName;
 
+    @Size(max = 30)
     @Column(name = "adult_companion_document", length = 30)
     private String adultCompanionDocument;
 
@@ -71,6 +97,7 @@ public class Guest {
     @Column(name = "authorization_type")
     private AuthorizationType authorizationType;
 
+    @Size(max = 255)
     @Column(name = "authorization_document_url", length = 255)
     private String authorizationDocumentUrl;
 
@@ -122,6 +149,23 @@ public class Guest {
         this.isMinor = calculateIsMinor();
     }
 
+    @PrePersist
+    protected void onCreate() {
+        this.fullName = capitalizeWords(this.fullName);
+        this.nationality = capitalizeWords(this.nationality);
+        this.adultCompanionName = capitalizeWords(this.adultCompanionName);
+        this.createdAt = LocalDateTime.now();
+        this.updatedAt = LocalDateTime.now();
+    }
+
+    @PreUpdate
+    protected void onUpdate() {
+        this.fullName = capitalizeWords(this.fullName);
+        this.nationality = capitalizeWords(this.nationality);
+        this.adultCompanionName = capitalizeWords(this.adultCompanionName);
+        this.updatedAt = LocalDateTime.now();
+    }
+
     // Getters y Setters para TODOS los campos
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
@@ -167,4 +211,23 @@ public class Guest {
 
     public LocalDateTime getUpdatedAt() { return updatedAt; }
     public void setUpdatedAt(LocalDateTime updatedAt) { this.updatedAt = updatedAt; }
+
+    /**
+     * Capitaliza la primera letra de cada palabra del texto recibido.
+     */
+    private static String capitalizeWords(String text) {
+        if (text == null || text.isBlank()) {
+            return text;
+        }
+        String[] words = text.trim().split("\\s+");
+        StringBuilder sb = new StringBuilder();
+        for (String word : words) {
+            if (!word.isEmpty()) {
+                sb.append(Character.toUpperCase(word.charAt(0)))
+                   .append(word.substring(1).toLowerCase())
+                   .append(' ');
+            }
+        }
+        return sb.toString().trim();
+    }
 }

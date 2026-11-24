@@ -10,6 +10,9 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -22,37 +25,50 @@ public class Invoice {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotNull
     @ManyToOne
     @JoinColumn(name = "folio_id", nullable = false)
     private Folio folio;
 
+    @NotBlank
+    @Size(max = 50)
     @Column(name = "invoice_number", nullable = false, unique = true, length = 50)
     private String invoiceNumber;
 
+    @Size(max = 255)
     @Column(length = 255)
     private String cuf;
 
+    @Size(max = 255)
     @Column(length = 255)
     private String cufe;
 
+    @NotNull
     @Column(nullable = false, precision = 12, scale = 2)
     private BigDecimal subtotal;
 
+    @NotNull
     @Column(name = "iva_amount", nullable = false, precision = 12, scale = 2)
     private BigDecimal ivaAmount;
 
+    @NotNull
     @Column(name = "ica_amount", nullable = false, precision = 12, scale = 2)
     private BigDecimal icaAmount;
 
+    @NotNull
     @Column(name = "tourist_tax_amount", nullable = false, precision = 12, scale = 2)
     private BigDecimal touristTaxAmount;
 
+    @NotNull
     @Column(name = "total_amount", nullable = false, precision = 12, scale = 2)
     private BigDecimal totalAmount;
 
+    @NotNull
     @Column(name = "issue_date", nullable = false)
     private LocalDateTime issueDate;
 
+    @NotBlank
+    @Size(max = 20)
     @Column(nullable = false, length = 20)
     private String status;
 

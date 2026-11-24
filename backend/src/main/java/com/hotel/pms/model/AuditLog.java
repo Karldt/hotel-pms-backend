@@ -8,6 +8,9 @@ import jakarta.persistence.Id;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
 import java.time.LocalDateTime;
 
@@ -19,24 +22,31 @@ public class AuditLog {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotNull
     @Column(name = "timestamp", nullable = false)
     private LocalDateTime timestamp;
 
+    @Size(max = 150)
     @Column(name = "user_name", length = 150)
     private String userName;
 
+    @NotBlank
+    @Size(max = 50)
     @Column(nullable = false, length = 50)
     private String action;
 
+    @Size(max = 100)
     @Column(name = "entity_name", length = 100)
     private String entityName;
 
     @Column(columnDefinition = "TEXT")
     private String details;
 
+    @Size(max = 50)
     @Column(name = "ip_address", length = 50)
     private String ipAddress;
 
+    @Size(max = 100)
     @Column(length = 100)
     private String module;
 
