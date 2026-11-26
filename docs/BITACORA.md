@@ -465,5 +465,25 @@ Corregir el orden de las migraciones Flyway V6b y V6c, que no eran aplicadas por
 1. Auditorio, Restaurante/Bar, Night Audit, Frontend e integración (Fases 10-14).
 2. Sub-tareas de negocio pendientes (TRA, Early Departure Fee, No-Show, Cancelación, medios de pago, reglas contables, XML DIAN, servicio de auditoría).
 3. Manejo centralizado de errores (@RestControllerAdvice) - RESUELTO (commit a78843f).
-4. (Opcional) Migración `V6_3` para aplicar COMMENT faltante en `folios.total_paid` de la BD actual.
+4. [RESUELTO 26/11/2026] Migración `V6_3` aplicada exitosamente para agregar COMMENT faltante en `folios.total_paid` de la BD actual. (Commit: 8252968)
+
+---
+
+## 📅 Sesión: 26/11/2026 - Migración V6_3 exitosa (Victoria Rápida)
+
+**Logros:**
+- Migración `V6_3__add_comment_to_total_paid_in_folio.sql` creada y aplicada exitosamente.
+- Flyway ejecutó la migración sin errores (schema actualizado a v6.3).
+- Spring Boot arrancó correctamente en puerto 9090.
+- Commit: `8252968`
+
+**Detalles técnicos:**
+- Se agregó COMMENT 'Monto total pagado del folio' a la columna `folios.total_paid`.
+- La migración es idempotente (bloque condicional contra INFORMATION_SCHEMA).
+- Se respetó la convención de nomenclatura del proyecto (V6_3 en secuencia 6.x).
+
+**Regla de Oro aplicada:**
+- Análisis previo antes de crear el archivo.
+- Prueba de migración antes de commitear.
+- Commits atómicos y separados.
 
