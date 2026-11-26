@@ -23,6 +23,8 @@ public class ChargeRequestDTO {
     @NotNull(message = "El empleado es obligatorio")
     private String employeeName;
 
+    private Long assignedGuestId;
+
     // Constructor vacío
     public ChargeRequestDTO() {
     }
@@ -52,4 +54,7 @@ public class ChargeRequestDTO {
 
     public String getEmployeeName() { return employeeName; }
     public void setEmployeeName(String employeeName) { this.employeeName = employeeName; }
+
+    public Long getAssignedGuestId() { return assignedGuestId; }
+    public void setAssignedGuestId(Long assignedGuestId) { this.assignedGuestId = assignedGuestId; }
 }

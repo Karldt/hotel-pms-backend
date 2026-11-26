@@ -15,6 +15,7 @@ public class ChargeResponseDTO {
     private String outlet;
     private String employeeName;
     private LocalDateTime chargeDate;
+    private Long assignedGuestId;
 
     // Constructor vacío
     public ChargeResponseDTO() {
@@ -23,6 +24,11 @@ public class ChargeResponseDTO {
     // Constructor completo
     public ChargeResponseDTO(Long id, String description, BigDecimal amount, BigDecimal taxAmount,
                              String outlet, String employeeName, LocalDateTime chargeDate) {
+        this(id, description, amount, taxAmount, outlet, employeeName, chargeDate, null);
+    }
+
+    public ChargeResponseDTO(Long id, String description, BigDecimal amount, BigDecimal taxAmount,
+                             String outlet, String employeeName, LocalDateTime chargeDate, Long assignedGuestId) {
         this.id = id;
         this.description = description;
         this.amount = amount;
@@ -30,6 +36,7 @@ public class ChargeResponseDTO {
         this.outlet = outlet;
         this.employeeName = employeeName;
         this.chargeDate = chargeDate;
+        this.assignedGuestId = assignedGuestId;
     }
 
     // Getters y Setters
@@ -53,4 +60,7 @@ public class ChargeResponseDTO {
 
     public LocalDateTime getChargeDate() { return chargeDate; }
     public void setChargeDate(LocalDateTime chargeDate) { this.chargeDate = chargeDate; }
+
+    public Long getAssignedGuestId() { return assignedGuestId; }
+    public void setAssignedGuestId(Long assignedGuestId) { this.assignedGuestId = assignedGuestId; }
 }

@@ -2,8 +2,12 @@ package com.hotel.pms.controller;
 
 import com.hotel.pms.dto.ChargeRequestDTO;
 import com.hotel.pms.dto.ChargeResponseDTO;
+import com.hotel.pms.dto.ChargeSplitRequestDTO;
 import com.hotel.pms.model.Charge;
 import com.hotel.pms.service.ChargeService;
+
+import java.util.List;
+import java.util.stream.Collectors;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -34,6 +38,20 @@ public class ChargeController {
         return ResponseEntity.status(HttpStatus.CREATED).body(toResponseDTO(saved));
     }
 
+    /**
+     * Dividir un cargo en varios (split bill).
+     * POST /api/charges/{chargeId}/split
+     */
+    @PostMapping("/{chargeId}/split")
+    public ResponseEntity<List<ChargeResponseDTO>> splitCharge(@PathVariable Long chargeId,
+                                                              @Valid @RequestBody ChargeSplitRequestDTO request) {
+        List<Charge> created = chargeService.splitCharge(chargeId, request.getParts());
+        List<ChargeResponseDTO> response = created.stream()
+                .map(this::toResponseDTO)
+                .collect(Collectors.toList());
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
+    }
+
     // ═══════════════════════════════════════
     // Métodos privados de conversión (DTO ↔ Entity)
     // ═══════════════════════════════════════
@@ -46,7 +64,8 @@ public class ChargeController {
                 charge.getTaxAmount(),
                 charge.getOutlet(),
                 charge.getEmployeeName(),
-                charge.getChargeDate()
+                charge.getChargeDate(),
+                charge.getAssignedGuestId()
         );
     }
 
@@ -57,6 +76,7 @@ public class ChargeController {
         charge.setTaxAmount(dto.getTaxAmount());
         charge.setOutlet(dto.getOutlet());
         charge.setEmployeeName(dto.getEmployeeName());
+        charge.setAssignedGuestId(dto.getAssignedGuestId());
         return charge;
     }
 }

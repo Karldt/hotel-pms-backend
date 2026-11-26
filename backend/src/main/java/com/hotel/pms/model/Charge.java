@@ -56,6 +56,9 @@ public class Charge {
     @Column(name = "employee_name", length = 150)
     private String employeeName;
 
+    @Column(name = "assigned_guest_id")
+    private Long assignedGuestId;
+
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;
 
@@ -160,5 +163,13 @@ public class Charge {
 
     public void setUpdatedAt(LocalDateTime updatedAt) {
         this.updatedAt = updatedAt;
+    }
+
+    public Long getAssignedGuestId() {
+        return assignedGuestId;
+    }
+
+    public void setAssignedGuestId(Long assignedGuestId) {
+        this.assignedGuestId = assignedGuestId;
     }
 }
