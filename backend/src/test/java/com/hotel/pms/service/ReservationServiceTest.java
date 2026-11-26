@@ -39,6 +39,9 @@ class ReservationServiceTest {
     @Mock
     private FolioService folioService;
 
+    @Mock
+    private TraRecordService traRecordService;
+
     @InjectMocks
     private ReservationService reservationService;
 

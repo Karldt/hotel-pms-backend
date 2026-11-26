@@ -25,15 +25,18 @@ public class ReservationService {
     private final RoomRepository roomRepository;
     private final ChargeService chargeService;
     private final FolioService folioService;
+    private final TraRecordService traRecordService;
 
     public ReservationService(ReservationRepository reservationRepository,
                              RoomRepository roomRepository,
                              ChargeService chargeService,
-                             FolioService folioService) {
+                             FolioService folioService,
+                             TraRecordService traRecordService) {
         this.reservationRepository = reservationRepository;
         this.roomRepository = roomRepository;
         this.chargeService = chargeService;
         this.folioService = folioService;
+        this.traRecordService = traRecordService;
     }
 
     public Reservation createReservation(Reservation reservation) {
@@ -77,6 +80,9 @@ public class ReservationService {
 
         reservationRepository.save(reservation);
         roomRepository.save(room);
+
+        // Generar registro TRA (Ley 2068/2020) - obligatorio en check-in
+        traRecordService.generateTraRecord(reservation);
     }
 
     public void processCheckOut(Long reservationId) {
