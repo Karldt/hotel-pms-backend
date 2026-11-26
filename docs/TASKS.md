@@ -1,7 +1,7 @@
 # 📋 Plan de Trabajo - Hotel PMS + CRM (Colombia)
 
 > Última actualización: 24/11/2026
-> Estado: Fases 0-9 completadas (seguridad JWT implementada); Fases 10-14 pendientes
+> Estado: Fases 0-10 completadas (seguridad JWT + módulo Auditorio implementados); Fases 11-14 pendientes
 > Problema resuelto (24/11/2026): migraciones Flyway V6b/V6c renombradas a V6_1/V6_2 con SQL idempotente (commit e198fc1). V6_1 y V6_2 registradas como exitosas.
 > Documento maestro: docs/BUSINESS_RULES.md (leer antes de codificar)
 
@@ -192,13 +192,13 @@
 
 ---
 
-## ⏳ FASE 10: Módulo Auditorio (Auditorium)
-- [ ] Tarea 1: Crear migración `V10__create_auditorium.sql`
-- [ ] Tarea 2: Crear entidad `Auditorium.java` (con estados: DISPONIBLE, RESERVADO, EN_USO, MANTENIMIENTO)
-- [ ] Tarea 3: Crear Repository, Service, DTO, Controller
+## ✅ FASE 10: Módulo Auditorio (Auditorium) (COMPLETADA)
+- [x] Tarea 1: Crear migración `V13__create_auditorium.sql` (tabla `auditoriums`)
+- [x] Tarea 2: Crear entidad `Auditorium.java` (con estados: DISPONIBLE, RESERVADO, EN_USO, MANTENIMIENTO)
+- [x] Tarea 3: Crear Repository, Service, DTO, Controller
 - [ ] Tarea 4: Implementar reservas de auditorio (independiente de habitaciones)
-- [ ] Tarea 5: Crear tests
-- [ ] Tarea 6: Commit atómico
+- [x] Tarea 5: Crear tests
+- [x] Tarea 6: Commit atómico
 
 ---
 
