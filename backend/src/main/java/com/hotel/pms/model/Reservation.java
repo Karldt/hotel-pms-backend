@@ -44,6 +44,9 @@ public class Reservation {
     @Column(name = "check_out_date", nullable = false)
     private LocalDate checkOutDate;
 
+    /**
+     * Valores permitidos: CONFIRMADA, EN_CURSO, COMPLETADA, CANCELADA, NO_SHOW
+     */
     @NotBlank
     @Size(max = 20)
     @Column(nullable = false, length = 20)
@@ -52,6 +55,21 @@ public class Reservation {
     @NotNull
     @Column(name = "total_price", nullable = false, precision = 12, scale = 2)
     private BigDecimal totalPrice;
+
+    @Column(name = "rate_type", length = 20)
+    private String rateType = "FLEXIBLE";
+
+    @Column(name = "actual_check_out_date")
+    private LocalDate actualCheckOutDate;
+
+    @Column(name = "cancelled_at")
+    private LocalDateTime cancelledAt;
+
+    @Column(name = "early_departure_notified")
+    private boolean earlyDepartureNotified = false;
+
+    @Column(name = "penalty_amount", precision = 12, scale = 2)
+    private BigDecimal penaltyAmount;
 
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;
@@ -143,5 +161,45 @@ public class Reservation {
 
     public void setUpdatedAt(LocalDateTime updatedAt) {
         this.updatedAt = updatedAt;
+    }
+
+    public String getRateType() {
+        return rateType;
+    }
+
+    public void setRateType(String rateType) {
+        this.rateType = rateType;
+    }
+
+    public LocalDate getActualCheckOutDate() {
+        return actualCheckOutDate;
+    }
+
+    public void setActualCheckOutDate(LocalDate actualCheckOutDate) {
+        this.actualCheckOutDate = actualCheckOutDate;
+    }
+
+    public LocalDateTime getCancelledAt() {
+        return cancelledAt;
+    }
+
+    public void setCancelledAt(LocalDateTime cancelledAt) {
+        this.cancelledAt = cancelledAt;
+    }
+
+    public boolean isEarlyDepartureNotified() {
+        return earlyDepartureNotified;
+    }
+
+    public void setEarlyDepartureNotified(boolean earlyDepartureNotified) {
+        this.earlyDepartureNotified = earlyDepartureNotified;
+    }
+
+    public BigDecimal getPenaltyAmount() {
+        return penaltyAmount;
+    }
+
+    public void setPenaltyAmount(BigDecimal penaltyAmount) {
+        this.penaltyAmount = penaltyAmount;
     }
 }

@@ -11,7 +11,9 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -31,6 +33,12 @@ class ReservationServiceTest {
     @Mock
     private RoomRepository roomRepository;
 
+    @Mock
+    private ChargeService chargeService;
+
+    @Mock
+    private FolioService folioService;
+
     @InjectMocks
     private ReservationService reservationService;
 
@@ -49,10 +57,13 @@ class ReservationServiceTest {
         sampleRoom.setStatus(Room.RoomStatus.DISPONIBLE);
 
         sampleReservation = new Reservation();
+        sampleReservation.setId(1L);
         sampleReservation.setRoom(sampleRoom);
         sampleReservation.setCheckInDate(LocalDate.now().plusDays(1));
         sampleReservation.setCheckOutDate(LocalDate.now().plusDays(3));
         sampleReservation.setStatus("CONFIRMADA");
+        sampleReservation.setTotalPrice(new java.math.BigDecimal("300000.00"));
+        sampleReservation.setRateType("FLEXIBLE");
     }
 
     @Test
@@ -117,5 +128,105 @@ class ReservationServiceTest {
         verify(reservationRepository, times(1)).findById(1L);
         verify(reservationRepository, times(1)).save(sampleReservation);
         verify(roomRepository, times(1)).save(sampleRoom);
+    }
+
+    @Test
+    void cancelReservation_FlexibleMoreThan48h_ShouldNoPenalty() {
+        sampleReservation.setCheckInDate(LocalDate.now().plusDays(5));
+        sampleReservation.setCheckOutDate(LocalDate.now().plusDays(7));
+        when(reservationRepository.findById(1L)).thenReturn(Optional.of(sampleReservation));
+        when(reservationRepository.save(any(Reservation.class))).thenReturn(sampleReservation);
+        when(roomRepository.save(any(Room.class))).thenReturn(sampleRoom);
+
+        BigDecimal penalty = reservationService.cancelReservation(1L, LocalDateTime.now());
+
+        assertEquals(0, penalty.compareTo(BigDecimal.ZERO));
+        assertEquals("CANCELADA", sampleReservation.getStatus());
+    }
+
+    @Test
+    void cancelReservation_FlexibleLessThan24h_ShouldOneNightPenalty() {
+        // check-in mañana: menos de 24h
+        sampleReservation.setCheckInDate(LocalDate.now().plusDays(1));
+        sampleReservation.setCheckOutDate(LocalDate.now().plusDays(3));
+        when(reservationRepository.findById(1L)).thenReturn(Optional.of(sampleReservation));
+        when(reservationRepository.save(any(Reservation.class))).thenReturn(sampleReservation);
+        when(roomRepository.save(any(Room.class))).thenReturn(sampleRoom);
+        // folio no existe -> getOrCreateFolio abre folio
+        com.hotel.pms.model.Folio f = new com.hotel.pms.model.Folio();
+        f.setId(99L);
+        f.setTotalAmount(BigDecimal.ZERO);
+        f.setStatus("ABIERTO");
+        f.setReservation(sampleReservation);
+        when(folioService.getOrCreateFolio(1L)).thenReturn(f);
+        when(chargeService.addCharge(any(Long.class), any(com.hotel.pms.model.Charge.class)))
+                .thenAnswer(inv -> inv.getArgument(1));
+
+        BigDecimal penalty = reservationService.cancelReservation(1L, LocalDateTime.now());
+
+        assertTrue(penalty.compareTo(BigDecimal.ZERO) > 0);
+        assertEquals("CANCELADA", sampleReservation.getStatus());
+    }
+
+    @Test
+    void processNoShow_ShouldSetStatusAndPenalty() {
+        sampleReservation.setStatus("CONFIRMADA");
+        when(reservationRepository.findById(1L)).thenReturn(Optional.of(sampleReservation));
+        when(reservationRepository.save(any(Reservation.class))).thenReturn(sampleReservation);
+        when(roomRepository.save(any(Room.class))).thenReturn(sampleRoom);
+        com.hotel.pms.model.Folio f = new com.hotel.pms.model.Folio();
+        f.setId(99L);
+        f.setTotalAmount(BigDecimal.ZERO);
+        f.setStatus("ABIERTO");
+        f.setReservation(sampleReservation);
+        when(folioService.getOrCreateFolio(1L)).thenReturn(f);
+        when(chargeService.addCharge(any(Long.class), any(com.hotel.pms.model.Charge.class)))
+                .thenAnswer(inv -> inv.getArgument(1));
+
+        BigDecimal penalty = reservationService.processNoShow(1L);
+
+        assertTrue(penalty.compareTo(BigDecimal.ZERO) > 0);
+        assertEquals("NO_SHOW", sampleReservation.getStatus());
+        assertEquals(Room.RoomStatus.DISPONIBLE, sampleRoom.getStatus());
+    }
+
+    @Test
+    void processEarlyDeparture_WithoutNotice_ShouldOneNightPenalty() {
+        sampleReservation.setStatus("EN_CURSO");
+        sampleReservation.setCheckInDate(LocalDate.now());
+        sampleReservation.setCheckOutDate(LocalDate.now().plusDays(3));
+        when(reservationRepository.findById(1L)).thenReturn(Optional.of(sampleReservation));
+        when(reservationRepository.save(any(Reservation.class))).thenReturn(sampleReservation);
+        when(roomRepository.save(any(Room.class))).thenReturn(sampleRoom);
+        com.hotel.pms.model.Folio f = new com.hotel.pms.model.Folio();
+        f.setId(99L);
+        f.setTotalAmount(BigDecimal.ZERO);
+        f.setStatus("ABIERTO");
+        f.setReservation(sampleReservation);
+        when(folioService.getOrCreateFolio(1L)).thenReturn(f);
+        when(chargeService.addCharge(any(Long.class), any(com.hotel.pms.model.Charge.class)))
+                .thenAnswer(inv -> inv.getArgument(1));
+
+        BigDecimal penalty = reservationService.processEarlyDeparture(1L, LocalDate.now().plusDays(1), false);
+
+        assertTrue(penalty.compareTo(BigDecimal.ZERO) > 0);
+        assertEquals("COMPLETADA", sampleReservation.getStatus());
+        assertEquals(Room.RoomStatus.LIMPIEZA, sampleRoom.getStatus());
+    }
+
+    @Test
+    void processEarlyDeparture_WithNotice_Flexible_ShouldNoPenalty() {
+        sampleReservation.setStatus("EN_CURSO");
+        sampleReservation.setRateType("FLEXIBLE");
+        sampleReservation.setCheckInDate(LocalDate.now());
+        sampleReservation.setCheckOutDate(LocalDate.now().plusDays(3));
+        when(reservationRepository.findById(1L)).thenReturn(Optional.of(sampleReservation));
+        when(reservationRepository.save(any(Reservation.class))).thenReturn(sampleReservation);
+        when(roomRepository.save(any(Room.class))).thenReturn(sampleRoom);
+
+        BigDecimal penalty = reservationService.processEarlyDeparture(1L, LocalDate.now().plusDays(1), true);
+
+        assertEquals(0, penalty.compareTo(BigDecimal.ZERO));
+        assertEquals("COMPLETADA", sampleReservation.getStatus());
     }
 }

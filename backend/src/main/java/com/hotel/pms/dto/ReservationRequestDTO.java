@@ -22,6 +22,8 @@ public class ReservationRequestDTO {
     @NotNull(message = "La fecha de check-out es obligatoria")
     private LocalDate checkOutDate;
 
+    private String rateType;
+
     // Constructor vacío
     public ReservationRequestDTO() {
     }
@@ -46,4 +48,7 @@ public class ReservationRequestDTO {
 
     public LocalDate getCheckOutDate() { return checkOutDate; }
     public void setCheckOutDate(LocalDate checkOutDate) { this.checkOutDate = checkOutDate; }
+
+    public String getRateType() { return rateType; }
+    public void setRateType(String rateType) { this.rateType = rateType; }
 }

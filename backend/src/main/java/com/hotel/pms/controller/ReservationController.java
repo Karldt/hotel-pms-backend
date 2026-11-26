@@ -7,6 +7,8 @@ import com.hotel.pms.model.Reservation;
 import com.hotel.pms.model.Room;
 import com.hotel.pms.service.ReservationService;
 import jakarta.validation.Valid;
+
+import java.math.BigDecimal;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -57,6 +59,38 @@ public class ReservationController {
         return ResponseEntity.ok(Map.of("message", "Check-out realizado exitosamente."));
     }
 
+    /**
+     * Cancelar una reserva.
+     * PATCH /api/reservations/{id}/cancel
+     */
+    @PatchMapping("/{id}/cancel")
+    public ResponseEntity<Map<String, Object>> cancel(@PathVariable Long id) {
+        BigDecimal penalty = reservationService.cancelReservation(id);
+        return ResponseEntity.ok(Map.of("message", "Reserva cancelada.", "penalty", penalty));
+    }
+
+    /**
+     * Marcar reserva como no-show.
+     * PATCH /api/reservations/{id}/noshow
+     */
+    @PatchMapping("/{id}/noshow")
+    public ResponseEntity<Map<String, Object>> noShow(@PathVariable Long id) {
+        BigDecimal penalty = reservationService.processNoShow(id);
+        return ResponseEntity.ok(Map.of("message", "Reserva marcada como no-show.", "penalty", penalty));
+    }
+
+    /**
+     * Registrar salida anticipada (early departure).
+     * PATCH /api/reservations/{id}/early-departure
+     */
+    @PatchMapping("/{id}/early-departure")
+    public ResponseEntity<Map<String, Object>> earlyDeparture(@PathVariable Long id,
+            @RequestParam(required = false) @org.springframework.format.annotation.DateTimeFormat(iso = org.springframework.format.annotation.DateTimeFormat.ISO.DATE) java.time.LocalDate actualCheckOutDate,
+            @RequestParam(defaultValue = "false") boolean notified24h) {
+        BigDecimal penalty = reservationService.processEarlyDeparture(id, actualCheckOutDate, notified24h);
+        return ResponseEntity.ok(Map.of("message", "Salida anticipada registrada.", "penalty", penalty));
+    }
+
     // ═══════════════════════════════════════
     // Métodos privados de conversión (DTO ↔ Entity)
     // ═══════════════════════════════════════
@@ -72,7 +106,12 @@ public class ReservationController {
                 reservation.getCheckOutDate(),
                 reservation.getStatus(),
                 reservation.getTotalPrice(),
-                reservation.getCreatedAt()
+                reservation.getCreatedAt(),
+                reservation.getRateType(),
+                reservation.getActualCheckOutDate(),
+                reservation.getCancelledAt(),
+                reservation.getPenaltyAmount(),
+                reservation.isEarlyDepartureNotified()
         );
     }
 
@@ -87,6 +126,7 @@ public class ReservationController {
         reservation.setCheckInDate(dto.getCheckInDate());
         reservation.setCheckOutDate(dto.getCheckOutDate());
         reservation.setStatus("CONFIRMADA");
+        reservation.setRateType(dto.getRateType() != null && !dto.getRateType().isBlank() ? dto.getRateType() : "FLEXIBLE");
         return reservation;
     }
 }

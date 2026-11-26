@@ -17,6 +17,11 @@ public class ReservationResponseDTO {
     private String status;
     private BigDecimal totalPrice;
     private LocalDateTime createdAt;
+    private String rateType;
+    private LocalDate actualCheckOutDate;
+    private LocalDateTime cancelledAt;
+    private BigDecimal penaltyAmount;
+    private boolean earlyDepartureNotified;
 
     // Constructor vacío
     public ReservationResponseDTO() {
@@ -26,6 +31,15 @@ public class ReservationResponseDTO {
     public ReservationResponseDTO(Long id, Long roomId, Long guestId, LocalDate checkInDate,
                                  LocalDate checkOutDate, String status, BigDecimal totalPrice,
                                  LocalDateTime createdAt) {
+        this(id, roomId, guestId, checkInDate, checkOutDate, status, totalPrice, createdAt,
+             null, null, null, null, false);
+    }
+
+    public ReservationResponseDTO(Long id, Long roomId, Long guestId, LocalDate checkInDate,
+                                 LocalDate checkOutDate, String status, BigDecimal totalPrice,
+                                 LocalDateTime createdAt, String rateType, LocalDate actualCheckOutDate,
+                                 LocalDateTime cancelledAt, BigDecimal penaltyAmount,
+                                 boolean earlyDepartureNotified) {
         this.id = id;
         this.roomId = roomId;
         this.guestId = guestId;
@@ -34,6 +48,11 @@ public class ReservationResponseDTO {
         this.status = status;
         this.totalPrice = totalPrice;
         this.createdAt = createdAt;
+        this.rateType = rateType;
+        this.actualCheckOutDate = actualCheckOutDate;
+        this.cancelledAt = cancelledAt;
+        this.penaltyAmount = penaltyAmount;
+        this.earlyDepartureNotified = earlyDepartureNotified;
     }
 
     // Getters y Setters
@@ -60,4 +79,19 @@ public class ReservationResponseDTO {
 
     public LocalDateTime getCreatedAt() { return createdAt; }
     public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
+
+    public String getRateType() { return rateType; }
+    public void setRateType(String rateType) { this.rateType = rateType; }
+
+    public LocalDate getActualCheckOutDate() { return actualCheckOutDate; }
+    public void setActualCheckOutDate(LocalDate actualCheckOutDate) { this.actualCheckOutDate = actualCheckOutDate; }
+
+    public LocalDateTime getCancelledAt() { return cancelledAt; }
+    public void setCancelledAt(LocalDateTime cancelledAt) { this.cancelledAt = cancelledAt; }
+
+    public BigDecimal getPenaltyAmount() { return penaltyAmount; }
+    public void setPenaltyAmount(BigDecimal penaltyAmount) { this.penaltyAmount = penaltyAmount; }
+
+    public boolean isEarlyDepartureNotified() { return earlyDepartureNotified; }
+    public void setEarlyDepartureNotified(boolean earlyDepartureNotified) { this.earlyDepartureNotified = earlyDepartureNotified; }
 }

@@ -35,4 +35,12 @@ public class FolioService {
 
         return folioRepository.save(folio);
     }
+
+    public Folio getOrCreateFolio(Long reservationId) {
+        Optional<Folio> existing = folioRepository.findByReservationId(reservationId);
+        if (existing.isPresent()) {
+            return existing.get();
+        }
+        return openFolio(reservationId);
+    }
 }
