@@ -560,6 +560,24 @@ Corregir el orden de las migraciones Flyway V6b y V6c, que no eran aplicadas por
 
 ---
 
+## 📅 Sesión: 26/11/2026 - Fase 11: Restaurante/Bar Cerrada
+
+**Logros:**
+- Migración V20 aplicada (restaurant_products, restaurant_tables, restaurant_orders, order_items).
+- Entidades, repositorios, servicios, DTOs y controladores completos.
+- RestaurantTableController creado (paridad con RestaurantProductController).
+- Tests: RestaurantProductServiceTest (4), RestaurantTableServiceTest (4). Total 76 verdes.
+- Charge to Room y Split Bills implementados y commiteados.
+- Commits: `b4f8671` (núcleo), `bcdc46d` (charge to room + split bills), `pending` (cierre Fase 11).
+- Actualización de TASKS.md (Fase 11 ✅ COMPLETADA) y BITACORA.md.
+
+**Detalles técnicos:**
+- Total de migraciones Flyway: V1 a V22.
+- Tests totales: 76 verdes (BUILD SUCCESS).
+- Sin remoto configurado (push pendiente).
+
+---
+
 ## 📅 Sesión: 26/11/2026 - Fase 11.6: CRM Marketing Completada
 
 **Logros:**

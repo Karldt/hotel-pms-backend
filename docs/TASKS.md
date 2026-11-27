@@ -1,7 +1,7 @@
 # 📋 Plan de Trabajo - Hotel PMS + CRM (Colombia)
 
 > Última actualización: 26/11/2026
-> Estado: Fases 0-10 completadas + Fase 11.5 CRM Core + Fase 11.6 CRM Marketing completadas; Fase 11 (Restaurante/Bar, en progreso), Fases 12-14 pendientes. Migraciones Flyway hasta V22. Tests: 68 verdes.
+> Estado: Fases 0-11 completadas (incluye CRM Core 11.5 y CRM Marketing 11.6); Fases 12-14 pendientes. Migraciones Flyway hasta V22. Tests: 76 verdes.
 > Problema resuelto (24/11/2026): migraciones Flyway V6b/V6c renombradas a V6_1/V6_2 con SQL idempotente (commit e198fc1). V6_1 y V6_2 registradas como exitosas.
 > Documento maestro: docs/BUSINESS_RULES.md (leer antes de codificar)
 
@@ -224,14 +224,16 @@
 
 ---
 
-## ⏳ FASE 11: Módulo Restaurante y Bar (RestaurantOrder)
-- [ ] Tarea 1: Crear migración `V11__create_restaurant_order.sql`
-- [ ] Tarea 2: Crear entidad `RestaurantOrder.java` (con ítems, total, impuestos, método pago, cargo a folio)
-- [ ] Tarea 3: Crear Repository, Service, DTO, Controller
-- [ ] Tarea 4: Implementar "Charge to Room" (posteo al folio en tiempo real)
-- [ ] Tarea 5: Implementar split bills
-- [ ] Tarea 6: Crear tests
-- [ ] Tarea 7: Commit atómico
+## ✅ FASE 11: Módulo Restaurante y Bar (RestaurantOrder) (COMPLETADA)
+- [x] Tarea 1: Migración `V20__create_restaurant_tables.sql` (restaurant_products, restaurant_tables, restaurant_orders, order_items)
+- [x] Tarea 2: Entidades (RestaurantProduct, RestaurantTable, RestaurantOrder, OrderItem)
+- [x] Tarea 3: Repositorios (RestaurantProductRepository, RestaurantTableRepository, RestaurantOrderRepository, OrderItemRepository)
+- [x] Tarea 4: Servicios (RestaurantProductService, RestaurantTableService, RestaurantOrderService)
+- [x] Tarea 5: DTOs y Controladores (RestaurantProductController, RestaurantOrderController, RestaurantTableController)
+- [x] Tarea 6: Implementar "Charge to Room" (postChargeToRoom)
+- [x] Tarea 7: Implementar split bills (calculateSplit)
+- [x] Tarea 8: Tests (RestaurantOrderServiceTest 5, RestaurantProductServiceTest 4, RestaurantTableServiceTest 4)
+- [x] Tarea 9: Commit atómico (b4f8671, bcdc46d)
 
 ---
 
