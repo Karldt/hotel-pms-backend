@@ -519,3 +519,55 @@ Corregir el orden de las migraciones Flyway V6b y V6c, que no eran aplicadas por
 - Total de migraciones Flyway: V1 a V19.
 - Tests totales: 56 (55 anteriores + 1 nuevo de validación de estados).
 - Commit pendiente: `feat(auditorium): implementar reservas de auditorio con validacion de estados`.
+
+---
+
+## 📅 Sesión: 26/11/2026 - Fase 11.5: CRM Core Completada
+
+**Logros:**
+- Migración V21 aplicada (tablas: corporate_accounts, guest_profiles, loyalty_tiers, loyalty_accounts, loyalty_transactions).
+- Entidades JPA y repositorios CRM Core creados (5 entidades, 5 repos).
+- Servicios: CorporateAccountService, GuestProfileService, LoyaltyService.
+- Evento FolioClosedEvent y listener @EventListener en LoyaltyService (acumulación de puntos sin acoplamiento).
+- Cirugía mínima en FolioService: inyección de ApplicationEventPublisher + closeFolio (publica evento).
+- DTOs y controladores REST: CorporateAccountController, GuestProfileController, LoyaltyController.
+- 3 tests en LoyaltyServiceTest (acumulación+tier, canje, saldo insuficiente).
+- Tests totales: 64 verdes (BUILD SUCCESS).
+- Commit: `ebca6d8` — `feat(crm): implementar CRM Core (corporativo, perfil, loyalty, eventos)`.
+
+**Detalles técnicos:**
+- Flujo de cierre de folio: único (método `closeFolio` en FolioService). `ReservationService.processCheckOut` e `InvoiceService` no cierran folio.
+- Estrategia de puntos: 1 punto por cada 10 unidades monetarias al cerrar folio (vía evento).
+- No se modificó la tabla `guests` (corporate_account_id movido a `guest_profiles`).
+
+---
+
+## 📅 Sesión: 26/11/2026 - Fase 11: Restaurante/Bar (en progreso)
+
+**Logros (T1-T11):**
+- Migración V20 aplicada (restaurant_products, restaurant_tables, restaurant_orders, order_items).
+- Entidades, repositorios, servicios, DTOs, controladores creados.
+- Ciclo de vida de órdenes (crear, agregar/quitar ítem, cerrar, cancelar) con BigDecimal.
+- Charge to Room (postChargeToRoom) con validación de folio ABIERTO y check-in activo.
+- Split bills (calculateSplit) agrupando por assignedGuestId.
+- Tests: RestaurantOrderServiceTest (5 tests).
+- Commits: `b4f8671` (núcleo) y `bcdc46d` (charge to room + split bills).
+
+**Detalles técnicos:**
+- Total de migraciones Flyway: V1 a V21.
+- Tests totales: 61 verdes (antes de CRM Core) / 64 verdes (con CRM Core).
+- Sin remoto configurado (push pendiente).
+
+---
+
+## 📅 Sesión: 26/11/2026 - Fase 11.6: CRM Marketing Completada
+
+**Logros:**
+- Migración V22 aplicada (communication_logs, campaigns, campaign_recipients).
+- Entidades JPA y repositorios CRM Marketing (3 entidades, 3 repos).
+- CommunicationService (interfaz) + MockEmailService / MockWhatsAppService / MockSmsService (simulados, @ConditionalOnProperty).
+- CampaignService con enrutamiento por canal (Map<String, CommunicationService>) y filtrado por segmento en BD.
+- CrmReportService con dashboard (totalGuests, topSpenders, vipCount, revenueBySegment).
+- DTOs y controladores REST (CampaignController, CrmReportController).
+- Tests: CampaignServiceTest (2), CommunicationServiceTest (2). Total 68 verdes.
+- Commit: `pending` — `feat(crm): implementar CRM Marketing (comunicaciones, campañas, reportes)`.

@@ -1,7 +1,7 @@
 # 📋 Plan de Trabajo - Hotel PMS + CRM (Colombia)
 
 > Última actualización: 26/11/2026
-> Estado: Fases 0-10 completadas (seguridad JWT + módulo Auditorio + reservas de auditorio implementadas); Fases 11-14 pendientes. Migraciones Flyway hasta V19.
+> Estado: Fases 0-10 completadas + Fase 11.5 CRM Core + Fase 11.6 CRM Marketing completadas; Fase 11 (Restaurante/Bar, en progreso), Fases 12-14 pendientes. Migraciones Flyway hasta V22. Tests: 68 verdes.
 > Problema resuelto (24/11/2026): migraciones Flyway V6b/V6c renombradas a V6_1/V6_2 con SQL idempotente (commit e198fc1). V6_1 y V6_2 registradas como exitosas.
 > Documento maestro: docs/BUSINESS_RULES.md (leer antes de codificar)
 
@@ -199,6 +199,28 @@
 - [x] Tarea 4: Implementar reservas de auditorio (independiente de habitaciones) (V18, V19)
 - [x] Tarea 5: Crear tests
 - [x] Tarea 6: Commit atómico
+
+---
+
+## ✅ FASE 11.5: CRM Core (COMPLETADA)
+- [x] Tarea 1: Migración `V21__create_crm_core_tables.sql` (corporate_accounts, guest_profiles, loyalty_tiers, loyalty_accounts, loyalty_transactions)
+- [x] Tarea 2: Entidades JPA y Repositorios CRM Core
+- [x] Tarea 3: Servicios (CorporateAccountService, GuestProfileService, LoyaltyService)
+- [x] Tarea 4: DTOs, Controladores REST y conexión del evento FolioClosedEvent en FolioService
+- [x] Tarea 5: Tests (LoyaltyServiceTest: 3 tests)
+- [x] Tarea 6: Commit atómico (ebca6d8)
+
+---
+
+## ✅ FASE 11.6: CRM Marketing (COMPLETADA)
+- [x] Tarea 1: Migración `V22__create_crm_marketing_tables.sql` (communication_logs, campaigns, campaign_recipients)
+- [x] Tarea 2: Entidades JPA y Repositorios (CommunicationLog, Campaign, CampaignRecipient)
+- [x] Tarea 3: CommunicationService (interfaz) + MockEmailService / MockWhatsAppService / MockSmsService (simulados)
+- [x] Tarea 4: CampaignService (crear, ejecutar con enrutamiento por canal)
+- [x] Tarea 5: CrmReportService (dashboard: totalGuests, topSpenders, vipCount, revenueBySegment)
+- [x] Tarea 6: DTOs y Controladores (CampaignController, CrmReportController)
+- [x] Tarea 7: Tests (CampaignServiceTest 2 tests, CommunicationServiceTest 2 tests)
+- [x] Tarea 8: Commit atómico
 
 ---
 
