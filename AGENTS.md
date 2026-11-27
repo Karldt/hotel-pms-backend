@@ -224,3 +224,24 @@ El sistema debe tener estos roles:
 - NO hacer commits con mensajes genéricos como "actualización" o "cambios"
 
 ---
+
+## Protocolo Imperativo de Control de Versiones y Respaldo en GitHub
+
+> Estas reglas son OBLIGATORIAS para el agente de codificación (OpenCode). Deben cumplirse sin excepción.
+
+### 1. Repositorio oficial
+- Repositorio: https://github.com/Karldt/hotel-pms-backend.git
+- Rama principal: `master`
+
+### 2. Regla de Oro (Gate de Calidad)
+- NUNCA ejecutar `git commit` ni `git push` sobre código sin probar o con errores.
+- Únicamente después de ejecutar las pruebas correspondientes (compilación Maven `mvnw test` / `mvnw compile`, verificación de arranque de Spring Boot y validación funcional de los endpoints/cambios) y confirmar que todo funciona perfectamente sin errores, se procederá a preservar los cambios.
+
+### 3. Auditoría previa
+- Antes de confirmar cambios, ejecutar `git status` para verificar que no se incluyan credenciales reales, archivos `.env` ni carpetas compiladas (`target/`).
+
+### 4. Preservación automática tras validación
+- Una vez superadas todas las pruebas al 100%, ejecutar `git add .`, crear un commit atómico usando Conventional Commits en español (`feat:`, `fix:`, `docs:`, `refactor:`, `chore:`) y ejecutar `git push` hacia `origin master` para respaldar el trabajo funcional en GitHub.
+
+### 5. Prohibición de comandos destructivos
+- Nunca usar `git push --force` ni `git reset --hard` sin autorización explícita.
