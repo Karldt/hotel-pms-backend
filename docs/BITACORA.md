@@ -501,3 +501,21 @@ Corregir el orden de las migraciones Flyway V6b y V6c, que no eran aplicadas por
 - Endpoints REST expuestos en `/api/auditoriums`.
 - Enum `AuditoriumStatus` con estados: DISPONIBLE, RESERVADO, EN_USO, MANTENIMIENTO.
 
+---
+
+## 📅 Sesión: 26/11/2026 - Fase 10 T4: Reservas de Auditorio + Corrección de estados
+
+**Logros:**
+- Migración V18 creada y aplicada (tabla `auditorium_reservations`).
+- Migración V19 creada y aplicada (índice `idx_audres_overlap`).
+- Entidad `AuditoriumReservation` con máquina de estados (RESERVADA, EN_USO, CANCELADA, COMPLETADA).
+- Servicio con validación de solapamiento temporal (strict `<`/`>`) y cálculo de `totalPrice` con BigDecimal (minutos × precio/hora / 60, escala 2, HALF_UP).
+- Controlador REST `/api/auditorium-reservations` (GET, POST, PATCH cancel/start/complete).
+- Corrección quirúrgica: `complete()` ahora exige estrictamente estado `EN_USO`.
+- 6 tests unitarios en `AuditoriumReservationServiceTest` (todos verdes).
+- Actualización de `TASKS.md` (Fases 0-10 completadas, T4 cerrada, V18/V19).
+
+**Detalles técnicos:**
+- Total de migraciones Flyway: V1 a V19.
+- Tests totales: 56 (55 anteriores + 1 nuevo de validación de estados).
+- Commit pendiente: `feat(auditorium): implementar reservas de auditorio con validacion de estados`.

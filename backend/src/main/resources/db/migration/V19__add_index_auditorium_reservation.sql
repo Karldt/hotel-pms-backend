@@ -1,0 +1,1 @@
+CREATE INDEX idx_audres_overlap ON auditorium_reservations (auditorium_id, start_time, end_time);

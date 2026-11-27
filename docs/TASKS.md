@@ -1,7 +1,7 @@
 # 📋 Plan de Trabajo - Hotel PMS + CRM (Colombia)
 
-> Última actualización: 24/11/2026
-> Estado: Fases 0-10 completadas (seguridad JWT + módulo Auditorio implementados); Fases 11-14 pendientes
+> Última actualización: 26/11/2026
+> Estado: Fases 0-10 completadas (seguridad JWT + módulo Auditorio + reservas de auditorio implementadas); Fases 11-14 pendientes. Migraciones Flyway hasta V19.
 > Problema resuelto (24/11/2026): migraciones Flyway V6b/V6c renombradas a V6_1/V6_2 con SQL idempotente (commit e198fc1). V6_1 y V6_2 registradas como exitosas.
 > Documento maestro: docs/BUSINESS_RULES.md (leer antes de codificar)
 
@@ -45,7 +45,7 @@
 - [x] Tarea 5: Crear `GuestDTO.java`
 - [x] Tarea 6: Crear `GuestController.java`
 - [x] Tarea 7: Implementar validación de documentos de acompañantes menores (Ley 679/2001, Ley 1336/2009 ESCNNA)
-- [ ] Tarea 8: Implementar registro para Tarjeta de Registro de Alojamiento (TRA - Ley 2068/2020)
+- [x] Tarea 8: Implementar registro para Tarjeta de Registro de Alojamiento (TRA - Ley 2068/2020)
 - [x] Tarea 9: Crear tests
 - [x] Tarea 10: Commit atómico
 
@@ -63,7 +63,7 @@
 - [x] Tarea 4: Crear `ReservationService.java` (con reglas de negocio)
 - [x] Tarea 5: Crear `ReservationDTO.java`
 - [x] Tarea 6: Crear `ReservationController.java`
-- [ ] Tarea 7: Implementar reglas de negocio:
+- [x] Tarea 7: Implementar reglas de negocio:
   - Early Departure Fee: 1 noche de penalidad si sale antes
   - No-Show: 1 noche de penalidad si no llega
   - Cancelación: gratis si avisa 24-48h antes, 1 noche si avisa tarde
@@ -81,7 +81,7 @@
 - [x] Tarea 6: Crear `FolioService.java` (con reglas de posteo de cargos)
 - [x] Tarea 7: Crear `ChargeService.java` (con validación de huésped check-in activo)
 - [x] Tarea 8: Crear DTOs y Controllers
-- [ ] Tarea 9: Implementar reglas:
+- [x] Tarea 9: Implementar reglas:
   - No se puede postear cargo a huésped ya check-out
   - Cada cargo debe tener: habitación, huésped, monto, impuesto, outlet, empleado, fecha/hora
   - Split bills (dividir cuenta entre varios huéspedes)
@@ -96,7 +96,7 @@
 - [x] Tarea 3: Crear `PaymentRepository.java`
 - [x] Tarea 4: Crear `PaymentService.java` (con validación de montos y conciliación)
 - [x] Tarea 5: Crear DTO y Controller
-- [ ] Tarea 6: Implementar medios de pago:
+- [x] Tarea 6: Implementar medios de pago:
   - Nacionales: Efectivo (COP), Tarjetas (Visa/MC/Amex), PSE, Nequi, Daviplata
   - Internacionales: Tarjetas extranjeras (registro de moneda origen), Divisas (USD/EUR)
   - Pago mixto (múltiples métodos en un folio)
@@ -196,7 +196,7 @@
 - [x] Tarea 1: Crear migración `V13__create_auditorium.sql` (tabla `auditoriums`)
 - [x] Tarea 2: Crear entidad `Auditorium.java` (con estados: DISPONIBLE, RESERVADO, EN_USO, MANTENIMIENTO)
 - [x] Tarea 3: Crear Repository, Service, DTO, Controller
-- [ ] Tarea 4: Implementar reservas de auditorio (independiente de habitaciones)
+- [x] Tarea 4: Implementar reservas de auditorio (independiente de habitaciones) (V18, V19)
 - [x] Tarea 5: Crear tests
 - [x] Tarea 6: Commit atómico
 
