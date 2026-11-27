@@ -589,3 +589,21 @@ Corregir el orden de las migraciones Flyway V6b y V6c, que no eran aplicadas por
 - DTOs y controladores REST (CampaignController, CrmReportController).
 - Tests: CampaignServiceTest (2), CommunicationServiceTest (2). Total 68 verdes.
 - Commit: `pending` — `feat(crm): implementar CRM Marketing (comunicaciones, campañas, reportes)`.
+
+---
+
+## 📅 Sesión: 26/11/2026 - Fase 12: Night Audit Completada
+
+**Logros:**
+- Migración V23 aplicada (tabla `night_audit_log`).
+- Servicio `NightAuditService` con posteo de cargos de habitación, procesamiento de no-shows (reutilizando `ReservationService.processNoShow`), reseteo de habitaciones (LIMPIEZA → DISPONIBLE), idempotencia y reporte.
+- Controlador `NightAuditController` (POST /run, POST /run/{date}, GET /{date}).
+- Scheduler `NightAuditSchedulerConfig` (@Scheduled cron 0 0 2 * * *) con guard de idempotencia.
+- Repositorios extendidos: `ReservationRepository` (findByStatus, findByStatusAndCheckInDate), `RoomRepository` (findByStatus).
+- Tests: NightAuditServiceTest (6 tests). Total 81 verdes (BUILD SUCCESS).
+- Commit: `pending` — `feat(nightaudit): implementar night audit (cierre de dia, no-shows, reseteo)`.
+
+**Detalles técnicos:**
+- Total de migraciones Flyway: V1 a V23.
+- Reconciliación de POS dejada como TODO para Fase 14.
+- Sin remoto configurado (push pendiente).

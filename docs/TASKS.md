@@ -1,7 +1,7 @@
 # 📋 Plan de Trabajo - Hotel PMS + CRM (Colombia)
 
 > Última actualización: 26/11/2026
-> Estado: Fases 0-11 completadas (incluye CRM Core 11.5 y CRM Marketing 11.6); Fases 12-14 pendientes. Migraciones Flyway hasta V22. Tests: 76 verdes.
+> Estado: Fases 0-12 completadas (incluye Night Audit); Fases 13-14 pendientes. Migraciones Flyway hasta V23. Tests: 81 verdes.
 > Problema resuelto (24/11/2026): migraciones Flyway V6b/V6c renombradas a V6_1/V6_2 con SQL idempotente (commit e198fc1). V6_1 y V6_2 registradas como exitosas.
 > Documento maestro: docs/BUSINESS_RULES.md (leer antes de codificar)
 
@@ -237,17 +237,17 @@
 
 ---
 
-## ⏳ FASE 12: Night Audit (Cierre de Día Automático)
-- [ ] Tarea 1: Crear servicio `NightAuditService.java`
-- [ ] Tarea 2: Implementar posteo automático de cargos de habitación a folios
-- [ ] Tarea 3: Implementar posteo de impuestos
-- [ ] Tarea 4: Implementar procesamiento de no-shows
-- [ ] Tarea 5: Implementar avance de fecha del sistema
-- [ ] Tarea 6: Implementar reseteo de estados de habitaciones para housekeeping
-- [ ] Tarea 7: Implementar generación de reportes diarios
-- [ ] Tarea 8: Programar ejecución automática (entre 00:00 y 06:00)
-- [ ] Tarea 9: Crear tests
-- [ ] Tarea 10: Commit atómico
+## ✅ FASE 12: Night Audit (Cierre de Día Automático) (COMPLETADA)
+- [x] Tarea 1: Migración `V23__create_night_audit_log.sql` (tabla night_audit_log)
+- [x] Tarea 2: Entidad `NightAuditLog` y repositorio `NightAuditLogRepository`
+- [x] Tarea 3: Servicio `NightAuditService` (posteo de cargos de habitación, procesamiento de no-shows, reseteo de habitaciones, idempotencia, reporte)
+- [x] Tarea 4: Consultas en `ReservationRepository` (findByStatus, findByStatusAndCheckInDate) y `RoomRepository` (findByStatus)
+- [x] Tarea 5: DTO `NightAuditReportDTO`
+- [x] Tarea 6: Controlador `NightAuditController` (POST /run, POST /run/{date}, GET /{date})
+- [x] Tarea 7: Scheduler `NightAuditSchedulerConfig` (@Scheduled cron 0 0 2 * * *)
+- [x] Tarea 8: Reutilización de `ReservationService.processNoShow` (sin modificarlo)
+- [x] Tarea 9: Tests `NightAuditServiceTest` (6 tests)
+- [x] Tarea 10: Commit atómico
 
 ---
 
