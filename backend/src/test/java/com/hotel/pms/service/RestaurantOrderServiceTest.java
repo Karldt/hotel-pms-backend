@@ -1,8 +1,13 @@
 package com.hotel.pms.service;
 
+import com.hotel.pms.model.Charge;
+import com.hotel.pms.model.Folio;
+import com.hotel.pms.model.Guest;
 import com.hotel.pms.model.OrderItem;
+import com.hotel.pms.model.Reservation;
 import com.hotel.pms.model.RestaurantOrder;
 import com.hotel.pms.model.RestaurantProduct;
+import com.hotel.pms.repository.ChargeRepository;
 import com.hotel.pms.repository.FolioRepository;
 import com.hotel.pms.repository.GuestRepository;
 import com.hotel.pms.repository.OrderItemRepository;
@@ -36,6 +41,9 @@ class RestaurantOrderServiceTest {
 
     @Mock
     private FolioRepository folioRepository;
+
+    @Mock
+    private ChargeRepository chargeRepository;
 
     @Mock
     private GuestRepository guestRepository;
@@ -124,5 +132,66 @@ class RestaurantOrderServiceTest {
         });
         assertTrue(ex.getMessage().toLowerCase().contains("abierta") || ex.getMessage().toLowerCase().contains("modificar"));
         verify(itemRepository, never()).save(any(OrderItem.class));
+    }
+
+    @Test
+    void postChargeToRoom_WithClosedOrderAndActiveFolio_ShouldCreateCharge() {
+        RestaurantOrder order = new RestaurantOrder();
+        order.setId(1L);
+        order.setStatus(RestaurantOrder.OrderStatus.CERRADA);
+        order.setSubtotal(new BigDecimal("25000.00"));
+        order.setTaxAmount(new BigDecimal("4750.00"));
+
+        Reservation reservation = new Reservation();
+        reservation.setStatus("EN_CURSO");
+
+        Folio folio = new Folio();
+        folio.setId(99L);
+        folio.setStatus("ABIERTO");
+        folio.setTotalAmount(BigDecimal.ZERO);
+        folio.setReservation(reservation);
+        order.setFolio(folio);
+
+        when(orderRepository.findById(1L)).thenReturn(Optional.of(order));
+        when(chargeRepository.save(any(Charge.class))).thenAnswer(inv -> inv.getArgument(0));
+        when(folioRepository.save(any(Folio.class))).thenAnswer(inv -> inv.getArgument(0));
+
+        Charge saved = service.postChargeToRoom(1L);
+
+        assertNotNull(saved);
+        assertEquals("RESTAURANT", saved.getOutlet());
+        assertEquals(new BigDecimal("25000.00"), saved.getAmount());
+        assertEquals(new BigDecimal("4750.00"), saved.getTaxAmount());
+        verify(chargeRepository, times(1)).save(any(Charge.class));
+        verify(folioRepository, times(1)).save(folio);
+        assertEquals(new BigDecimal("29750.00"), folio.getTotalAmount());
+    }
+
+    @Test
+    void calculateSplit_WithAssignedGuests_ShouldReturnExactTotals() {
+        Guest g1 = new Guest();
+        g1.setId(10L);
+        Guest g2 = new Guest();
+        g2.setId(20L);
+
+        OrderItem item1 = new OrderItem();
+        item1.setLineTotal(new BigDecimal("23800.00"));
+        item1.setAssignedGuest(g1);
+
+        OrderItem item2 = new OrderItem();
+        item2.setLineTotal(new BigDecimal("5950.00"));
+        item2.setAssignedGuest(g2);
+
+        OrderItem item3 = new OrderItem();
+        item3.setLineTotal(new BigDecimal("1000.00"));
+        item3.setAssignedGuest(null);
+
+        when(itemRepository.findByOrderId(1L)).thenReturn(List.of(item1, item2, item3));
+
+        java.util.Map<Long, BigDecimal> split = service.calculateSplit(1L);
+
+        assertEquals(0, new BigDecimal("23800.00").compareTo(split.get(10L)));
+        assertEquals(0, new BigDecimal("5950.00").compareTo(split.get(20L)));
+        assertEquals(0, new BigDecimal("1000.00").compareTo(split.get(0L)));
     }
 }

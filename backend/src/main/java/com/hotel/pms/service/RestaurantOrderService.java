@@ -1,21 +1,25 @@
 package com.hotel.pms.service;
 
+import com.hotel.pms.model.Charge;
 import com.hotel.pms.model.Guest;
 import com.hotel.pms.model.OrderItem;
 import com.hotel.pms.model.RestaurantOrder;
 import com.hotel.pms.model.RestaurantProduct;
 import com.hotel.pms.model.RestaurantTable;
+import com.hotel.pms.repository.ChargeRepository;
+import com.hotel.pms.repository.FolioRepository;
 import com.hotel.pms.repository.GuestRepository;
 import com.hotel.pms.repository.OrderItemRepository;
 import com.hotel.pms.repository.RestaurantOrderRepository;
-import com.hotel.pms.repository.FolioRepository;
 import com.hotel.pms.repository.RestaurantProductRepository;
 import com.hotel.pms.repository.RestaurantTableRepository;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 @Service
@@ -27,19 +31,22 @@ public class RestaurantOrderService {
     private final RestaurantProductRepository productRepository;
     private final OrderItemRepository itemRepository;
     private final FolioRepository folioRepository;
+    private final ChargeRepository chargeRepository;
 
     public RestaurantOrderService(RestaurantOrderRepository orderRepository,
                                  RestaurantTableRepository tableRepository,
                                  GuestRepository guestRepository,
                                  RestaurantProductRepository productRepository,
                                  OrderItemRepository itemRepository,
-                                 FolioRepository folioRepository) {
+                                 FolioRepository folioRepository,
+                                 ChargeRepository chargeRepository) {
         this.orderRepository = orderRepository;
         this.tableRepository = tableRepository;
         this.guestRepository = guestRepository;
         this.productRepository = productRepository;
         this.itemRepository = itemRepository;
         this.folioRepository = folioRepository;
+        this.chargeRepository = chargeRepository;
     }
 
     public RestaurantOrder createOrder(Long tableId, Long guestId, Long folioId, String waiterName) {
@@ -214,5 +221,58 @@ public class RestaurantOrderService {
         order.setSubtotal(subtotal);
         order.setTaxAmount(tax);
         order.setTotalAmount(subtotal.add(tax));
+    }
+
+    public Charge postChargeToRoom(Long orderId) {
+        RestaurantOrder order = getOrder(orderId);
+        if (order.getStatus() != RestaurantOrder.OrderStatus.CERRADA) {
+            throw new IllegalArgumentException("Solo órdenes CERRADAS pueden postearse al folio.");
+        }
+        com.hotel.pms.model.Folio folio = order.getFolio();
+        if (folio == null) {
+            throw new IllegalArgumentException("La orden no tiene un folio asociado.");
+        }
+        if (!"ABIERTO".equalsIgnoreCase(folio.getStatus())) {
+            throw new IllegalArgumentException("No se puede postear un cargo a un folio cerrado.");
+        }
+        if (folio.getReservation() == null || !"EN_CURSO".equalsIgnoreCase(folio.getReservation().getStatus())) {
+            throw new IllegalArgumentException("El huésped no tiene un check-in activo.");
+        }
+
+        // Determinar outlet: si todos los items son del BAR -> "BAR", si no -> "RESTAURANT"
+        List<OrderItem> orderItems = itemRepository.findByOrderId(order.getId());
+        boolean allBar = !orderItems.isEmpty() && orderItems.stream()
+                .allMatch(oi -> oi.getProduct() != null
+                        && oi.getProduct().getOutlet() == RestaurantProduct.Outlet.BAR);
+        String outlet = allBar ? "BAR" : "RESTAURANT";
+
+        Charge charge = new Charge();
+        charge.setFolio(folio);
+        charge.setDescription("Consumo Restaurante/Bar - Orden #" + order.getId());
+        charge.setAmount(order.getSubtotal());
+        charge.setTaxAmount(order.getTaxAmount());
+        charge.setOutlet(outlet);
+        charge.setEmployeeName(order.getWaiterName() != null ? order.getWaiterName() : "Sistema");
+        Charge saved = chargeRepository.save(charge);
+
+        BigDecimal chargeTotal = saved.getAmount().add(saved.getTaxAmount() != null ? saved.getTaxAmount() : BigDecimal.ZERO);
+        if (folio.getTotalAmount() == null) {
+            folio.setTotalAmount(BigDecimal.ZERO);
+        }
+        folio.setTotalAmount(folio.getTotalAmount().add(chargeTotal));
+        folioRepository.save(folio);
+
+        return saved;
+    }
+
+    public Map<Long, BigDecimal> calculateSplit(Long orderId) {
+        List<OrderItem> items = itemRepository.findByOrderId(orderId);
+        Map<Long, BigDecimal> totals = new LinkedHashMap<>();
+        for (OrderItem item : items) {
+            Long guestId = item.getAssignedGuest() != null ? item.getAssignedGuest().getId() : 0L;
+            BigDecimal lineTotal = item.getLineTotal() != null ? item.getLineTotal() : BigDecimal.ZERO;
+            totals.merge(guestId, lineTotal, BigDecimal::add);
+        }
+        return totals;
     }
 }
