@@ -1,6 +1,8 @@
 package com.hotel.pms.controller;
 
 import com.hotel.pms.service.JwtService;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -26,7 +28,10 @@ public class AuthController {
     }
 
     public static class LoginRequest {
+        @NotBlank(message = "El usuario es obligatorio")
         private String username;
+
+        @NotBlank(message = "La contraseña es obligatoria")
         private String password;
 
         public String getUsername() { return username; }
@@ -41,7 +46,7 @@ public class AuthController {
      * POST /api/auth/login
      */
     @PostMapping("/login")
-    public ResponseEntity<Map<String, String>> login(@RequestBody LoginRequest request) {
+    public ResponseEntity<Map<String, String>> login(@Valid @RequestBody LoginRequest request) {
         Authentication authentication = authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(request.getUsername(), request.getPassword())
         );
